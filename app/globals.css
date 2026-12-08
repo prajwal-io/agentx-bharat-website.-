@@ -353,7 +353,7 @@
 .site-field-notes .schedule,.site-field-notes .people,.site-field-notes .registration,.site-field-notes .faq{padding-bottom:120px}
 .site-field-notes .people-grid{align-items:center}
 .site-field-notes .cohost-card{gap:13px}
-.site-field-notes .site-footer{padding-bottom:24px}
+.site-field-notes .site-footer{padding:76px 0 24px}
 
 .site-field-notes .button:disabled{cursor:not-allowed;opacity:.68}
 .site-field-notes main section[id]{scroll-margin-top:92px}
