@@ -15,6 +15,7 @@ const stars = [
 export default function FooterInkScene() {
   const [visible, setVisible] = useState(false);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const creditRef = useRef<HTMLParagraphElement>(null);
   const spotlight = useRef<SVGRadialGradientElement>(null);
   const id = useId();
   const letters = { x: 500, y: 124, textAnchor: "middle", textLength: 946, lengthAdjust: "spacingAndGlyphs" } as const;
@@ -22,13 +23,16 @@ export default function FooterInkScene() {
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio >= 0.25) {
-        setVisible(true);
-        observer.disconnect();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.25) continue;
+        if (entry.target === scene) setVisible(true);
+        else entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       }
     }, { threshold: 0.25 });
     observer.observe(scene);
+    if (creditRef.current) observer.observe(creditRef.current);
     return () => observer.disconnect();
   }, []);
 
@@ -56,7 +60,7 @@ export default function FooterInkScene() {
               x={`${x}%`}
               y={`${y}%`}
               className={x < 50 ? "footer-star" : "footer-star footer-star-right"}
-              style={{ animationDelay: `${180 + (index % 7) * 100}ms` }}
+              style={{ animationDelay: `${(index % 7) * 60}ms` }}
             />
           ))}
       </svg>
@@ -85,6 +89,11 @@ export default function FooterInkScene() {
         </svg>
         <span>Bharat Buildathon</span>
       </h2>
+      <p ref={creditRef} className="footer-credit">
+        <span>made with</span>{" "}
+        <span className="footer-credit-heart" role="img" aria-label="love">❤️</span>{" "}
+        <span>by <strong>BacktoBase X CodeViveks</strong></span>
+      </p>
     </div>
   );
 }

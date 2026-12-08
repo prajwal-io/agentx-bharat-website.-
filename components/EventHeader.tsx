@@ -5,6 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { event, navigation } from "@/lib/event";
 
+const introDuration = 2400;
+
 function Arrow() {
   return <svg aria-hidden="true" className="arrow arrow-diagonal" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 }
@@ -27,7 +29,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     setAnimateIntro(false);
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (
       (!location.hash || location.hash === "#home") &&
@@ -37,7 +39,9 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     ) {
       setAnimateIntro(true);
     }
+  }, []);
 
+  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id); });
     }, { rootMargin: "-24% 0px -64% 0px" });
@@ -77,13 +81,20 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     if (!logo || !intro || !site) return;
 
     const rect = logo.getBoundingClientRect();
-    const centeredWidth = Math.min(window.innerWidth * .65, 272);
+    const frame = intro.getBoundingClientRect();
+    if (!rect.width || !rect.height || !frame.width || !frame.height) {
+      finishIntro();
+      return;
+    }
+
+    const centeredWidth = Math.min(frame.width * .65, 272);
+    intro.style.setProperty("--intro-duration", `${introDuration}ms`);
     intro.style.setProperty("--intro-width", `${centeredWidth}px`);
     intro.style.setProperty("--intro-ratio", `${rect.width} / ${rect.height}`);
-    intro.style.setProperty("--intro-x", `${rect.left + rect.width / 2 - window.innerWidth / 2}px`);
-    intro.style.setProperty("--intro-y", `${rect.top + rect.height / 2 - window.innerHeight / 2}px`);
+    intro.style.setProperty("--intro-x", `${rect.left + rect.width / 2 - (frame.left + frame.width / 2)}px`);
+    intro.style.setProperty("--intro-y", `${rect.top + rect.height / 2 - (frame.top + frame.height / 2)}px`);
     intro.style.setProperty("--intro-scale", String(rect.width / centeredWidth));
-    site.classList.add("intro-playing");
+    site.classList.add("intro-playing", "intro-has-played");
     site.setAttribute("inert", "");
     introSkipRef.current?.focus({ preventScroll: true });
 
@@ -91,20 +102,24 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
       if (event.key === "Escape") finishIntro();
     };
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const failSafe = window.setTimeout(finishIntro, introDuration + 250);
     window.addEventListener("keydown", onEscape);
     window.addEventListener("resize", finishIntro);
+    window.addEventListener("scroll", finishIntro, { passive: true });
     window.addEventListener("hashchange", finishIntro);
     motion.addEventListener("change", finishIntro);
 
     return () => {
       site.classList.remove("intro-playing");
       site.removeAttribute("inert");
+      window.clearTimeout(failSafe);
       if (restoreIntroFocus.current) {
         restoreIntroFocus.current = false;
         logo.closest("a")?.focus({ preventScroll: true });
       }
       window.removeEventListener("keydown", onEscape);
       window.removeEventListener("resize", finishIntro);
+      window.removeEventListener("scroll", finishIntro);
       window.removeEventListener("hashchange", finishIntro);
       motion.removeEventListener("change", finishIntro);
     };
@@ -119,6 +134,10 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
       {animateIntro && createPortal(
         <div className="ink-intro" ref={introRef}>
           <div className="ink-intro-paper" aria-hidden="true" />
+          <div className="ink-intro-shutters" aria-hidden="true">
+            <span />
+            <span />
+          </div>
           <div className="ink-intro-mark" aria-hidden="true" onAnimationEnd={(event) => {
             if (event.target === event.currentTarget) finishIntro();
           }}>
