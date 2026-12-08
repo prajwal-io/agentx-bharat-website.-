@@ -9,7 +9,7 @@ npm install
 npm run dev -- --port 3001
 ```
 
-Open [http://localhost:3001](http://localhost:3001). In development, the Agentation toolbar is available for visual feedback. For live annotation sync, run `npx -y agentation-mcp server` and keep it on port 4747.
+Open [http://localhost:3001](http://localhost:3001). In development, open the Agentation toolbar, select an element, and add a comment. Click **Copy feedback** and paste the result into your chat. Annotations stay in the current browser until you copy and share them.
 
 ## Design directions
 
