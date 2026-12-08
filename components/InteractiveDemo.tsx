@@ -86,6 +86,13 @@ export default function InteractiveDemo() {
     setIsPaused(!isPaused);
   }
 
+  function selectStage(index: number) {
+    setStage(index);
+    setHasStarted(true);
+    setIsComplete(index === finalStage);
+    setIsPaused(true);
+  }
+
   return (
     <div className="demo-grid">
       <div className="demo-intro">
@@ -97,17 +104,39 @@ export default function InteractiveDemo() {
       <div className="demo-console" ref={panelRef}>
         <div className="console-top">
           <span><i /> SIMULATED CUSTOMER CALL</span>
-          <span>STEP {String(stage + 1).padStart(2, "0")} / 04</span>
+          <span className="tabular-nums">STEP {String(stage + 1).padStart(2, "0")} / 04</span>
         </div>
+
+        <div className="demo-steps" role="tablist" aria-label="Simulation stages">
+          {stageNotes.map((item, idx) => (
+            <button
+              key={item.label}
+              type="button"
+              role="tab"
+              aria-selected={stage === idx}
+              className={`demo-step-tab${stage === idx ? " is-active" : stage > idx ? " is-done" : ""}`}
+              onClick={() => selectStage(idx)}
+            >
+              <span className="tabular-nums">0{idx + 1}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+
         <div className="demo-progress" aria-hidden="true"><span style={{ transform: `scaleX(${stage / finalStage})` }} /></div>
 
-        <div className="demo-body">
+        <div className="demo-body" aria-hidden="true">
           <div className="demo-transcript">
             <span className="transcript-tag">CUSTOMER</span>
             <p className="demo-quote">“Hi, do you have a table for four this evening?”</p>
-            {stage > 0 && <div className="demo-reply"><span className="transcript-tag">AGENT</span><p>{agentReplies[stage]}</p></div>}
+            {stage > 0 && (
+              <div className="demo-reply" key={stage}>
+                <span className="transcript-tag">AGENT</span>
+                <p>{agentReplies[stage]}</p>
+              </div>
+            )}
           </div>
-          <aside className="demo-insight">
+          <aside className="demo-insight" key={`note-${stage}`}>
             <span className="transcript-tag">AGENT NOTES · {note.label}</span>
             <div><span>REQUEST</span><strong>{note.intent}</strong></div>
             <div><span>NEXT STEP</span><strong>{note.next}</strong></div>
@@ -115,10 +144,21 @@ export default function InteractiveDemo() {
         </div>
 
         <div className="demo-controls">
-          {!prefersReducedMotion ? <button className="demo-playback" type="button" onClick={togglePlayback} aria-label={isComplete ? "Replay the call simulation" : isPaused || !hasStarted ? "Play the call simulation" : "Pause the call simulation"}>
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d={isComplete || isPaused || !hasStarted ? "M7 4v12l10-6-10-6Z" : "M7 5v10M13 5v10"} /></svg>
-            {isComplete ? "Run again" : isPaused || !hasStarted ? "Play simulation" : "Pause simulation"}
-          </button> : <span className="demo-motion-note">Complete example shown · reduced motion</span>}
+          {!prefersReducedMotion ? (
+            <button
+              className="demo-playback"
+              type="button"
+              onClick={togglePlayback}
+              aria-label={isComplete ? "Replay the call simulation" : isPaused || !hasStarted ? "Play the call simulation" : "Pause the call simulation"}
+            >
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d={isComplete ? "M5 4v12l10-6-10-6Z" : isPaused || !hasStarted ? "M5 4v12l10-6-10-6Z" : "M7 5v10M13 5v10"} />
+              </svg>
+              {isComplete ? "Run again" : isPaused || !hasStarted ? "Play simulation" : "Pause simulation"}
+            </button>
+          ) : (
+            <span className="demo-motion-note">Complete example shown · reduced motion</span>
+          )}
           <span className="demo-auto-note">{playbackStatus}</span>
         </div>
         <p className="sr-only" aria-live="polite" aria-atomic="true">Step {stage + 1} of 4. {note.label}. {note.intent}. {note.next}</p>
