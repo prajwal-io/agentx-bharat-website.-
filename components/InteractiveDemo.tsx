@@ -101,7 +101,7 @@ export default function InteractiveDemo() {
         </div>
         <div className="demo-progress" aria-hidden="true"><span style={{ transform: `scaleX(${stage / finalStage})` }} /></div>
 
-        <div className="demo-body" aria-hidden="true">
+        <div className="demo-body">
           <div className="demo-transcript">
             <span className="transcript-tag">CUSTOMER</span>
             <p className="demo-quote">“Hi, do you have a table for four this evening?”</p>
@@ -116,7 +116,7 @@ export default function InteractiveDemo() {
 
         <div className="demo-controls">
           {!prefersReducedMotion ? <button className="demo-playback" type="button" onClick={togglePlayback} aria-label={isComplete ? "Replay the call simulation" : isPaused || !hasStarted ? "Play the call simulation" : "Pause the call simulation"}>
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d={isComplete ? "M5 4v12l10-6-10-6Z" : isPaused || !hasStarted ? "M5 4v12l10-6-10-6Z" : "M7 5v10M13 5v10"} /></svg>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d={isComplete || isPaused || !hasStarted ? "M7 4v12l10-6-10-6Z" : "M7 5v10M13 5v10"} /></svg>
             {isComplete ? "Run again" : isPaused || !hasStarted ? "Play simulation" : "Pause simulation"}
           </button> : <span className="demo-motion-note">Complete example shown · reduced motion</span>}
           <span className="demo-auto-note">{playbackStatus}</span>
