@@ -453,6 +453,10 @@
 .faq-indicator::before,.faq-indicator::after{content:"";position:absolute;top:7px;left:2px;width:12px;height:2px;background:currentColor;border-radius:1px}
 .faq-indicator::after{transform:rotate(90deg);transition:opacity 150ms ease-out}
 .faq-list details[open] .faq-indicator::after{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .faq-list details[open] .faq-answer-char{display:inline-block;animation:faq-answer-reveal 220ms cubic-bezier(.23,1,.32,1) both}
+}
+@keyframes faq-answer-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .site-field-notes .demo-console{padding:22px 25px;min-height:300px;background:rgba(233,229,216,.74);border-color:rgba(23,58,112,.2);color:var(--ink)}
 .site-field-notes .demo-progress{height:2px;margin-top:15px;background:rgba(23,58,112,.12)}
 .site-field-notes .demo-progress span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .42s cubic-bezier(0.77,0,0.175,1)}
