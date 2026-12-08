@@ -1,0 +1,44 @@
+# AgentX Bharat Buildathon
+
+A responsive event site for the AgentX Bharat Buildathon, presented by BacktoBase. Built with Next.js App Router, React, and TypeScript.
+
+## Local setup
+
+```bash
+npm install
+npm run dev -- --port 3001
+```
+
+Open [http://localhost:3001](http://localhost:3001). In development, the Agentation toolbar is available for visual feedback. For live annotation sync, run `npx -y agentation-mcp server` and keep it on port 4747.
+
+## Design directions
+
+- `/` is **Field Notes**, the warm editorial direction.
+- `/foundry` redirects to `/`; Field Notes is the selected public direction.
+
+The landing page follows the approved Field Notes reference, with an opening logo transition and two custom ink icons for the tracks.
+
+## Production
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
+
+Deploy the repository to Vercel with the default Next.js settings. No environment variables are required.
+
+## Event configuration
+
+Edit `lib/event.ts` to update the event date, venue, tracks, or registration link. Registration actions switch from the pending state to the configured destination when `registrationUrl` is populated.
+
+The original AgentX Bharat, BacktoBase, and Code Viveks logo files remain unchanged. Display-ready transparent-canvas copies in `public/logos/` remove the source image matte without recoloring the marks. The AgentX Bharat SVG mark remains the favicon and Foundry hero emblem.
+
+## Design concepts
+
+Three separate hero concepts are saved in `public/design-concepts/`: Field Notes, Foundry, and The Street Poster. These are visual options for review; the current site remains on Field Notes until a direction is chosen.
+
+## Assets and pending information
+
+The original BacktoBase and Code Viveks logo source files are preserved beside their transparent-canvas display copies. Code Viveks, SVIT is identified as co-host per the organizer's latest instruction. Registration, venue, run of show, workshop specifics, confirmed speakers, mentors, partners, prizes, fees, team format, and organizer contact remain unannounced and are not invented on the site. The generated track icons are `public/icons/voice-agent-ink.png` and `public/icons/agentic-workflow-simple.png`.
