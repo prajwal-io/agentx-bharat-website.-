@@ -1,9 +1,12 @@
+const eventDate = { day: "20", month: "February", year: "2027" } as const;
+
 export const event = {
   name: "AgentX Bharat Buildathon",
   host: "BacktoBase",
   coHost: "Code Viveks, SVIT",
   coHostStatus: "Co-host",
-  date: "20 February 2027",
+  date: `${eventDate.day} ${eventDate.month} ${eventDate.year}`,
+  dateParts: eventDate,
   city: "Hyderabad, India",
   theme: "Build AI agents for real Indian businesses.",
   registrationUrl: "",
@@ -32,3 +35,4 @@ export const navigation = [
   ["Schedule", "schedule"],
   ["FAQ", "faq"],
 ] as const;
+
