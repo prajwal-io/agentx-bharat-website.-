@@ -139,7 +139,7 @@
 .about-page .takeaways-intro h2{
   margin:0;
   font-size:clamp(38px,4.5vw,62px);
-  line-height:.98;
+  line-height:1.08;
   letter-spacing:-.045em;
   text-wrap:balance;
 }
@@ -147,8 +147,8 @@
 .about-page .experience-intro p{
   margin:0;
   max-width:520px;
-  font-size:15.5px;
-  line-height:1.78;
+  font-size:1rem;
+  line-height:1.7;
   color:#4f4c46;
 }
 .about-page .experience-intro p+p{margin-top:14px}
@@ -162,22 +162,23 @@
 /* Section 01 — The Opportunity */
 .about-page .about-opportunity{padding-bottom:112px}
 /* Section 02 — Our Purpose */
-.about-page .about-purpose{padding-bottom:96px}
+.about-page .about-purpose{padding-bottom:clamp(32px,4vw,56px)}
 .about-page .purpose-split{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px 6%;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:24px 5%;
   align-items:center;
-  padding-top:46px;
+  padding-top:clamp(20px,3vw,38px);
 }
-.about-page .purpose-copy h2{margin-bottom:26px}
+.about-page .purpose-copy h2{margin-bottom:18px}
 .about-page .purpose-copy p{
-  max-width:530px;
-  margin:0 0 16px;
-  font-size:15.5px;
-  line-height:1.8;
+  max-width:60ch;
+  margin:0 0 14px;
+  font-size:1rem;
+  line-height:1.7;
   color:#4f4c46;
 }
+.about-page .purpose-copy p:last-of-type{margin-bottom:0}
 .about-page .purpose-highlight{
   font-family:var(--serif);
   font-style:italic;
@@ -189,9 +190,9 @@
 .about-page .purpose-pillars{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-  margin-top:30px;
-  padding-top:22px;
+  gap:10px;
+  margin-top:18px;
+  padding-top:14px;
   border-top:1px solid var(--line);
   max-width:530px;
 }
@@ -203,14 +204,15 @@
   border:1px solid rgba(201,154,70,.42);
 }
 .about-page .purpose-pillar span{
-  font:600 10px var(--mono);
+  font:600 11px/1.35 var(--mono);
   letter-spacing:.1em;
   color:#72521f;
 }
 .about-page .purpose-pillar strong{
   font-family:var(--serif);
   font-style:italic;
-  font-size:19px;
+  font-size:clamp(1rem,1.6vw,1.1875rem);
+  line-height:1.25;
   font-weight:500;
   color:var(--blue);
 }
@@ -238,9 +240,38 @@
 .about-page .purpose-frame:hover .purpose-img{transform:scale(1.025)}
 .about-page .purpose-caption{
   margin:0;
-  font:italic 400 13px/1.5 var(--serif);
+  font:italic 400 .875rem/1.55 var(--serif);
   color:var(--muted);
 }
+.about-page .arch-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-top:clamp(18px,2.5vw,30px);
+  color:#8a672d;
+}
+.about-page .arch-line{
+  width:clamp(24px,6vw,80px);
+  height:1px;
+  background:var(--line);
+}
+.about-page .arch-motif{
+  display:block;
+  width:28px;
+  height:14px;
+  stroke:currentColor;
+  stroke-width:1.4;
+}
+.about-page :is(.arch-divider,.about-cta-inner)::after{
+  content:"";
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  pointer-events:none;
+}
+.about-page .arch-divider::after{order:-1}
 
 /* Section 03 — The Experience (Explore -> Build -> Showcase) */
 .about-page .about-experience{padding-bottom:112px}
@@ -342,8 +373,8 @@
   grid-column:span 3;
 }
 .about-page .profile-icon-wrap{
-  width:46px;
-  height:46px;
+  width:64px;
+  height:64px;
   display:grid;
   place-items:center;
   margin-bottom:20px;
@@ -353,12 +384,9 @@
   transition:background-color .22s ease,color .22s ease,border-color .22s ease;
 }
 .about-page .profile-icon-wrap svg{
-  width:24px;
-  height:24px;
-  stroke:currentColor;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  width:56px;
+  height:56px;
+  overflow:visible;
 }
 .about-page .profile-index{
   font:600 10px var(--mono);
@@ -423,8 +451,8 @@
   color:#72521f;
 }
 .about-page .expect-highlight-icon{
-  width:38px;
-  height:38px;
+  width:58px;
+  height:58px;
   display:grid;
   place-items:center;
   border:1px solid rgba(201,154,70,.45);
@@ -432,12 +460,9 @@
   color:var(--blue);
 }
 .about-page .expect-highlight-icon svg{
-  width:20px;
-  height:20px;
-  stroke:currentColor;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  width:54px;
+  height:54px;
+  overflow:visible;
 }
 .about-page .expect-highlight-card h3{
   margin:0 0 10px;
@@ -479,15 +504,18 @@
   color:#4f4c46;
 }
 .about-page .takeaways-schematic{
-  padding:22px 22px 16px;
+  padding:0;
   background:#efeadd;
   border:1px solid rgba(201,154,70,.45);
   max-width:420px;
+  overflow:hidden;
 }
-.about-page .takeaways-schematic svg{width:100%;height:auto;display:block}
+.about-page .takeaways-schematic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .about-page .takeaways-schematic span{
   display:block;
-  margin-top:10px;
+  margin:0;
+  padding:12px 16px 14px;
+  border-top:1px solid rgba(201,154,70,.45);
   font:500 10px var(--mono);
   letter-spacing:.08em;
   text-transform:uppercase;
@@ -550,7 +578,7 @@
   grid-template-columns:1.15fr .85fr;
   gap:36px 5%;
   align-items:center;
-  padding:64px 7%;
+  padding:clamp(32px,4vw,58px) clamp(22px,5vw,70px);
   background:radial-gradient(circle at 86% 24%,rgba(201,154,70,.16),transparent 52%),var(--blue);
   color:var(--paper);
   box-shadow:0 20px 44px rgba(16,46,94,.16);
@@ -562,28 +590,36 @@
   border:1px solid rgba(201,154,70,.28);
   pointer-events:none;
 }
+.about-page .about-cta-inner::after{
+  position:absolute;
+  top:22px;
+  right:22px;
+  width:14px;
+  height:14px;
+  background:#d6bd8a;
+}
 .about-page .about-cta-copy{position:relative;z-index:1}
 .about-page .about-cta-copy .eyebrow{color:#d9c497;margin-bottom:20px}
 .about-page .about-cta-copy h2{
   margin:0 0 20px;
   font-size:clamp(36px,4.4vw,58px);
-  line-height:1.02;
+  line-height:1.08;
   letter-spacing:-.04em;
   text-wrap:balance;
 }
 .about-page .about-cta-copy h2 em{color:#d6bd8a}
 .about-page .about-cta-supporting{
   max-width:470px;
-  margin:0 0 28px;
-  font-size:15.5px;
-  line-height:1.72;
+  margin:0 0 22px;
+  font-size:1rem;
+  line-height:1.65;
   color:rgba(245,242,233,.84);
 }
 .about-page .about-cta-actions{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:14px 16px;
+  gap:10px 14px;
 }
 .about-page .about-cta-primary{
   border-radius:7px;
@@ -606,7 +642,7 @@
 }
 .about-page .button-gold-outline:hover .arrow{transform:translateX(3px)}
 .about-page .about-cta-visual{position:relative;z-index:1;display:flex;justify-content:center}
-.about-page .about-cta-artwork{width:min(380px,100%);height:auto;display:block}
+.about-page .about-cta-artwork{width:min(440px,100%);height:auto;display:block;filter:drop-shadow(0 12px 18px rgba(5,16,31,.2))}
 
 /* Staggered card reveals when scroll-ready */
 html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .profile-card,
@@ -623,7 +659,7 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
 @media(max-width:1100px){
   .about-page .about-hero{grid-template-columns:1fr .98fr;gap:28px 34px;padding-bottom:76px}
   .about-page .expect-highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .about-page .about-cta-inner{grid-template-columns:1fr .75fr;padding:52px 5%}
+  .about-page .about-cta-inner{grid-template-columns:1fr .75fr}
 }
 
 @media(max-width:900px){
@@ -633,6 +669,7 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
   .about-page .takeaways-layout,
   .about-page .about-cta-inner{grid-template-columns:1fr;gap:28px}
   .about-page .about-section-lead{padding:36px 0 32px}
+  .about-page .purpose-split{gap:20px}
   .about-page .stages-progression{grid-template-columns:1fr;gap:14px}
   .about-page .stage-connector{
     width:100%;
@@ -653,7 +690,6 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
   .about-page .about-hero-actions{gap:14px 20px}
   .about-page .about-hero-visual{padding:8px;box-shadow:6px 8px 0 rgba(201,154,70,.16)}
   .about-page .about-opportunity,
-  .about-page .about-purpose,
   .about-page .about-experience,
   .about-page .about-who,
   .about-page .about-expect,
@@ -662,9 +698,15 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
   .about-page .profiles-grid,
   .about-page .expect-highlights-grid{grid-template-columns:1fr;gap:16px}
   .about-page .profile-card:nth-child(5){grid-column:auto}
-  .about-page .purpose-pillars{grid-template-columns:1fr;gap:10px}
+  .about-page .purpose-pillar{padding:9px 10px}
+  .about-page .purpose-pillars{margin-top:14px;padding-top:12px}
+  .about-page .purpose-visual{gap:8px}
+  .about-page .purpose-caption{padding-left:10px;border-left:2px solid var(--gold)}
   .about-page .takeaway-row{grid-template-columns:34px minmax(0,1fr) 20px;gap:12px;padding:18px 8px}
-  .about-page .about-cta-inner{padding:42px 22px}
   .about-page .about-cta-actions .button{width:100%;justify-content:center}
+}
+@media(max-width:420px){
+  .about-page .purpose-pillars{grid-template-columns:1fr;gap:6px}
+  .about-page .purpose-pillar{grid-template-columns:2ch 1fr;align-items:baseline;gap:10px}
 }
 .about-page{--serif:Georgia,serif}
