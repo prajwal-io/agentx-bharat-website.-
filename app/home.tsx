@@ -28,7 +28,7 @@ export default function Home({ variation }: HomeProps) {
       <a className="skip-link" href="#main">Skip to content</a>
       <EventHeader registrationOpen={registrationOpen} />
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
             {variation === "foundry" && <AgentXBharatMark className="hero-emblem" size={82} />}

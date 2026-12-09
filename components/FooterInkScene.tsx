@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { event } from "@/lib/event";
 
@@ -89,6 +90,11 @@ export default function FooterInkScene() {
         </svg>
         <span>Bharat Buildathon</span>
       </h2>
+      <nav className="footer-links" aria-label="Footer navigation">
+        <Link href="/about-agentx">Event overview</Link>
+        <Link href="/#tracks">Tracks</Link>
+        <Link href="/#faq">FAQs</Link>
+      </nav>
       <p ref={creditRef} className="footer-credit">
         <span>made with</span>{" "}
         <span className="footer-credit-heart" role="img" aria-label="love">❤️</span>{" "}
