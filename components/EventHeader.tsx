@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { event, navigation } from "@/lib/event";
-
-const initialRoute = typeof window === "undefined" ? "" : window.location.pathname;
-let heroIntroPlayed = false;
 
 function Arrow() {
   return <svg aria-hidden="true" className="arrow arrow-diagonal" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" /></svg>;
@@ -22,23 +19,6 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   const menuRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const logoPath = "/logos/agentx-bharat-transparent.png";
-
-  useLayoutEffect(() => {
-    if (!isHome || initialRoute !== "/" || heroIntroPlayed) return;
-    heroIntroPlayed = true;
-    const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const isReload = navigationEntry?.type === "reload";
-    if (
-      (isReload || ((!location.hash || location.hash === "#home") && window.scrollY < 16)) &&
-      navigationEntry?.type !== "back_forward" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      const site = document.querySelector(".site-field-notes");
-      if (!site) return;
-      site.classList.add("hero-intro-active");
-      window.setTimeout(() => site.classList.remove("hero-intro-active"), 1050);
-    }
-  }, [isHome]);
 
   useEffect(() => {
     if (!isHome || typeof IntersectionObserver === "undefined") return;

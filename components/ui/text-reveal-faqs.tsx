@@ -51,7 +51,7 @@ export default function TextRevealFaqs({ registrationOpen }: { registrationOpen:
 
   return (
     <section className="faq section-wrap" id="faq">
-      <div className="section-kicker"><span>QUESTIONS, ANSWERED</span><span>More details as they’re confirmed</span></div>
+      <div className="section-kicker"><span>Frequently asked questions</span></div>
       <div className="faq-grid">
         <h2>Good to<br /><em>know.</em></h2>
         <div className="faq-list">

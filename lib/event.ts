@@ -13,16 +13,18 @@ export const event = {
   venue: "To be announced",
   tracks: [
     {
+      id: "voice-agents",
       number: "01",
       title: "AI Voice Agents for Small Businesses",
       description: "Build a voice agent that helps a local business respond, understand, and take the next useful step.",
-      example: "A customer calls. The business stays present.",
+      example: "A shop assistant that answers stock questions and reserves items for pickup.",
     },
     {
+      id: "agentic-workflows",
       number: "02",
       title: "Agentic Workflows",
       description: "Connect tools and decisions into an agentic workflow that handles a real, repeatable business task.",
-      example: "A routine task. A considered sequence of actions.",
+      example: "A system that reads incoming orders, flags missing details, and updates a dispatch sheet.",
     },
   ],
 } as const;
@@ -31,7 +33,6 @@ export const navigation = [
   ["Home", "home"],
   ["About", "about"],
   ["Tracks", "tracks"],
-  ["Workshop", "workshop"],
-  ["Schedule", "schedule"],
+  ["Event details", "schedule"],
   ["FAQ", "faq"],
 ] as const;
