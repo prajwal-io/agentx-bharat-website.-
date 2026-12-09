@@ -1,7 +1,16 @@
 import { event } from "@/lib/event";
 
 function TextReveal({ text }: { text: string }) {
-  return <><span className="sr-only">{text}</span><span aria-hidden="true">{Array.from(text).map((character, index) => character === " " ? character : <span className="faq-answer-char" key={index} style={{ animationDelay: `${index * 8}ms` }}>{character}</span>)}</span></>;
+  let characterIndex = 0;
+
+  return <><span className="sr-only">{text}</span><span aria-hidden="true">{text.split(/(\s+)/u).map((segment, segmentIndex) => {
+    const startIndex = characterIndex;
+    characterIndex += segment.length;
+
+    if (/^\s+$/u.test(segment)) return segment;
+
+    return <span key={segmentIndex} style={{ whiteSpace: "nowrap" }}>{Array.from(segment).map((character, index) => <span className="faq-answer-char" key={index} style={{ animationDelay: `${(startIndex + index) * 8}ms` }}>{character}</span>)}</span>;
+  })}</span></>;
 }
 
 export default function TextRevealFaqs({ registrationOpen }: { registrationOpen: boolean }) {
