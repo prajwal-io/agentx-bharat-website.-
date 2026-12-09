@@ -353,7 +353,7 @@
 .site-field-notes .schedule,.site-field-notes .people,.site-field-notes .registration,.site-field-notes .faq{padding-bottom:120px}
 .site-field-notes .people-grid{align-items:center}
 .site-field-notes .cohost-card{gap:13px}
-.site-field-notes .site-footer{padding-bottom:24px}
+.site-field-notes .site-footer{padding:76px 0 24px}
 
 .site-field-notes .button:disabled{cursor:not-allowed;opacity:.68}
 .site-field-notes main section[id]{scroll-margin-top:92px}
@@ -453,6 +453,10 @@
 .faq-indicator::before,.faq-indicator::after{content:"";position:absolute;top:7px;left:2px;width:12px;height:2px;background:currentColor;border-radius:1px}
 .faq-indicator::after{transform:rotate(90deg);transition:opacity 150ms ease-out}
 .faq-list details[open] .faq-indicator::after{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .faq-list details[open] .faq-answer-char{display:inline-block;animation:faq-answer-reveal 220ms cubic-bezier(.23,1,.32,1) both}
+}
+@keyframes faq-answer-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .site-field-notes .demo-console{padding:22px 25px;min-height:300px;background:rgba(233,229,216,.74);border-color:rgba(23,58,112,.2);color:var(--ink)}
 .site-field-notes .demo-progress{height:2px;margin-top:15px;background:rgba(23,58,112,.12)}
 .site-field-notes .demo-progress span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .42s cubic-bezier(0.77,0,0.175,1)}
@@ -525,3 +529,42 @@
 }
 @keyframes hero-copy-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hero-cta-arrive{from{opacity:0}to{opacity:1}}
+
+.site-field-notes h1{letter-spacing:-.062em}
+.site-field-notes .hero-audience{max-width:390px;font-size:14px;line-height:1.55}
+.site-field-notes .hero-register{font-size:13px;letter-spacing:.01em}
+.site-field-notes .manifesto-copy p{font-size:16px;line-height:1.72}
+.site-field-notes .manifesto-copy .text-link{font-size:13px}
+.site-field-notes .demo-intro h2{letter-spacing:-.062em}
+.site-field-notes .demo-intro .section-intro{max-width:36ch;font-size:16px;line-height:1.65}
+.site-field-notes .console-top{font-size:11px;letter-spacing:.1em}
+.site-field-notes .transcript-tag{font-size:10px;letter-spacing:.12em}
+.site-field-notes .demo-quote{font-size:clamp(21px,2.25vw,26px);line-height:1.28;letter-spacing:-.02em}
+.site-field-notes .demo-reply p{font-size:19px;line-height:1.35;letter-spacing:-.015em}
+.site-field-notes .demo-insight>div>span{font-size:10px;letter-spacing:.1em}
+.site-field-notes .demo-insight strong{font-size:14px;line-height:1.45}
+.site-field-notes .demo-playback{font-size:12px}
+.site-field-notes .demo-auto-note,.site-field-notes .demo-motion-note{font-size:10px;letter-spacing:.06em}
+.site-field-notes .tracks-heading p{max-width:32ch;font-size:15px;line-height:1.6}
+.site-field-notes .track-main h3{font-size:25px;letter-spacing:-.045em}
+.site-field-notes .track-main>p{max-width:62ch;font-size:15px;line-height:1.65}
+.site-field-notes .track-example{font-size:10px;line-height:1.5}
+.site-field-notes .expect-notes b{font-size:13px}
+.site-field-notes .workshop-stamp{font-size:9px;letter-spacing:.1em}
+.site-field-notes .schedule-card p{font-size:14px;line-height:1.6}
+.site-field-notes .people-grid p,.site-field-notes .registration-inner>p:not(.eyebrow){font-size:16px;line-height:1.65}
+.site-field-notes .faq-list summary{font-size:15px;line-height:1.45}
+@media(max-width:767px){
+  .site-field-notes .hero-audience{font-size:13px}
+  .site-field-notes .demo-intro .section-intro{font-size:15px}
+  .site-field-notes .demo-quote{font-size:21px}
+  .site-field-notes .demo-reply p{font-size:18px}
+  .site-field-notes .demo-insight strong{font-size:13px}
+  .site-field-notes .demo-auto-note,.site-field-notes .demo-motion-note{font-size:9px}
+  .site-field-notes .track-main h3{font-size:18px}
+  .site-field-notes .track-example{font-size:9px}
+  .site-field-notes .faq-list summary{font-size:14px}
+}
+@media(max-width:900px){
+  .site-field-notes .menu-toggle,.site-field-notes .site-nav{left:auto;right:16px;transform:none}
+}

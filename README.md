@@ -29,6 +29,14 @@ npm start
 
 Deploy the repository to Vercel with the default Next.js settings. No environment variables are required.
 
+### Intro smoke check
+
+This project has no browser-test runner, so check the intro in a browser after changing it:
+
+- With normal motion enabled, load `/` from the top. Confirm the logo intro appears and the page becomes interactive after it finishes.
+- Reload and use **Skip intro**, then reload and press **Escape**. Each path should close the overlay, restore the page, and return focus to the AgentX home link.
+- Enable the operating system's reduced-motion setting and reload `/`. The intro should not appear, and navigation should remain available.
+
 ## Event configuration
 
 Edit `lib/event.ts` to update the event date, venue, tracks, or registration link. Registration actions switch from the pending state to the configured destination when `registrationUrl` is populated.
