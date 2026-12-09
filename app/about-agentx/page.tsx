@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import FooterInkScene from "@/components/FooterInkScene";
 import EventHeader from "@/components/EventHeader";
+import "./about.css";
+import Opportunities from "@/components/Opportunities";
 import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import { event } from "@/lib/event";
 
@@ -40,37 +42,6 @@ function ArchDivider() {
     </div>
   );
 }
-
-const opportunityThemes = [
-  {
-    number: "01",
-    title: "LOCAL BUSINESSES",
-    description: "Helping businesses improve everyday operations through intelligent AI solutions.",
-    image: "/about/about_opportunity_business_1796745749036.jpg",
-    alt: "Editorial illustration of an Indian local shopkeeper and merchant reviewing voice-assisted store summaries on a tablet.",
-  },
-  {
-    number: "02",
-    title: "EDUCATION",
-    description: "Exploring ways AI agents can make learning and educational support more accessible.",
-    image: "/about/about_opportunity_education_1796745748824.jpg",
-    alt: "Editorial illustration of two young Indian students collaborating on interactive study diagrams in a sunlit library.",
-  },
-  {
-    number: "03",
-    title: "AGRICULTURE",
-    description: "Building solutions that address practical challenges faced by agricultural communities.",
-    image: "/about/about_opportunity_agriculture_1796745750940.jpg",
-    alt: "Editorial illustration of an Indian farmer and young innovator reviewing field guidance on a tablet.",
-  },
-  {
-    number: "04",
-    title: "EVERYDAY SERVICES",
-    description: "Simplifying everyday tasks and services through intelligent assistance.",
-    image: "/about/about_opportunity_services_1796745751920.jpg",
-    alt: "Editorial illustration of a neighborhood clinic coordinator and citizen scheduling an appointment with voice assistance.",
-  },
-] as const;
 
 const experienceStages = [
   {
@@ -147,7 +118,7 @@ const buildathonExpectations = [
   {
     number: "06",
     title: "SHOWCASE & COMPETE",
-    description: "Present your work and compete for prizes.",
+    description: "Present your prototype and explain the problem it solves.",
   },
 ] as const;
 
@@ -374,8 +345,8 @@ export default function AboutAgentXPage() {
                 className="about-hero-art"
                 src="/about/about_hero_collaboration_1796745747829.jpg"
                 alt="Diverse Indian students and developers collaborating around a laptop with a friendly AI assistant robot, framed by Indian architectural arches."
-                width={1280}
-                height={960}
+                width={1200}
+                height={896}
                 priority
                 sizes="(max-width: 900px) calc(100vw - 32px), 50vw"
               />
@@ -405,27 +376,7 @@ export default function AboutAgentXPage() {
             </p>
           </div>
 
-          <div className="opportunity-grid">
-            {opportunityThemes.map((item, idx) => (
-              <article className="opportunity-card" key={item.number} style={{ transitionDelay: `${idx * 70}ms` }}>
-                <div className="opportunity-media">
-                  <Image
-                    className="opportunity-img"
-                    src={item.image}
-                    alt={item.alt}
-                    width={960}
-                    height={720}
-                    sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1100px) 46vw, 23vw"
-                  />
-                </div>
-                <div className="opportunity-body">
-                  <span className="opportunity-index tabular-nums">{item.number} · PROBLEM SPACE</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <Opportunities />
 
           <p className="about-clarifier">
             These four areas illustrate real-world Indian opportunities for exploration and are distinct from the official event tracks on the main page.
@@ -476,8 +427,8 @@ export default function AboutAgentXPage() {
                   className="purpose-img"
                   src="/about/about_purpose_bridge_1796745751758.jpg"
                   alt="Illustration of an Indian developer collaborating with a friendly AI robot, connecting a community problem sketch to a structured digital solution."
-                  width={1280}
-                  height={960}
+                  width={1200}
+                  height={896}
                   sizes="(max-width: 900px) calc(100vw - 32px), 46vw"
                 />
                 <span className="hero-corner hero-corner-tl" aria-hidden="true" />
