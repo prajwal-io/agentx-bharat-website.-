@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { AgentXBharatMark } from "@/components/AgentXBharatMark";
 import EventHeader from "@/components/EventHeader";
 import InteractiveDemo from "@/components/InteractiveDemo";
 import FooterInkScene from "@/components/FooterInkScene";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import TextRevealFaqs from "@/components/ui/text-reveal-faqs";
 import { event } from "@/lib/event";
 
@@ -25,6 +27,7 @@ export default function Home({ variation }: HomeProps) {
 
   return (
     <div className={`site site-${variation}`}>
+      <ScrollRevealObserver />
       <a className="skip-link" href="#main">Skip to content</a>
       <EventHeader registrationOpen={registrationOpen} />
 
@@ -44,9 +47,24 @@ export default function Home({ variation }: HomeProps) {
           <div className="hero-host"><span>Presented by</span><Image src="/logos/backtobase-transparent.png" alt="BacktoBase" width={400} height={100} priority /></div>
         </section>
 
-        <section className="manifesto section-wrap" id="about">
+        <section className="organizers-section section-wrap" id="organizers" aria-label="Organizers" data-reveal>
+          <div className="org-grid">
+            <article className="org-col org-col-b2b">
+              <div className="org-logo-stage"><Image className="org-logo-b2b" src="/logos/backtobase-transparent.png" alt="BacktoBase" width={400} height={100} /></div>
+              <p className="org-desc">Back to Base brings students, professionals, mentors, and creators together through practical learning, meaningful connections, and real-world experiences—bridging the gap between campus and industry.</p>
+            </article>
+            <div className="org-presented" aria-label="Presented by"><span className="org-presented-wing" aria-hidden="true" /><span className="org-presented-title">PRESENTED BY</span><span className="org-presented-wing" aria-hidden="true" /></div>
+            <article className="org-col org-col-cv">
+              <div className="org-logo-stage"><Image className="org-logo-cv" src="/logos/code-viveks-clean.png" alt="Code Viveks, SVIT Coding Club" width={360} height={360} /></div>
+              <p className="org-desc">Code Viveks is SVIT&apos;s student-led coding community, fostering technical learning, collaboration, and innovation through workshops, hackathons, coding sessions, and hands-on projects.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="manifesto section-wrap" id="about" data-reveal>
           <div className="section-kicker"><span>01 — THE OPPORTUNITY</span><span>Less spectacle. More useful.</span></div>
-          <div className="manifesto-grid"><h2>Good technology<br />starts by <em>listening.</em></h2><div className="manifesto-copy"><p>Small businesses spend time answering the same questions and coordinating the same tasks. A well-built agent can take on a useful part of that work, while people stay in control.</p><p>AgentX Bharat brings builders together to make those ideas concrete: understand the need, build a working response, and make the next step clear.</p><a href="#demo" className="text-link">See a small example <Arrow /></a></div></div>
+          <div className="manifesto-grid"><h2>Good technology<br />starts by <em>listening.</em></h2><div className="manifesto-copy"><p>Small businesses spend time answering the same questions and coordinating the same tasks. A well-built agent can take on a useful part of that work, while people stay in control.</p><p>AgentX Bharat brings builders together to make those ideas concrete: understand the need, build a working response, and make the next step clear.</p><div className="manifesto-actions"><Link href="/about-agentx" className="button button-blue manifesto-discover">Discover AgentX Bharat <Arrow /></Link><a href="#demo" className="text-link">See a small example <Arrow /></a></div></div></div>
+          <figure className="manifesto-visual" data-reveal><div className="manifesto-visual-frame"><Image className="manifesto-art" src="/about/homepage_opportunity_bharat_1796746447243.jpg" alt="Young Indian builders collaborating around an AI agent, with scenes of local businesses, agriculture, and education." width={1408} height={768} sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1100px) calc(100vw - 48px), min(1440px, calc(100vw - 80px))" /><span className="hero-corner hero-corner-tl" aria-hidden="true" /><span className="hero-corner hero-corner-br" aria-hidden="true" /></div><figcaption className="manifesto-visual-caption"><span>AI INNOVATION FOR BHARAT</span><strong>Built by people to solve real problems across local businesses, agriculture, education, and everyday life.</strong></figcaption></figure>
         </section>
 
         <section className="demo-section section-wrap" id="demo">
