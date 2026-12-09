@@ -36,12 +36,12 @@ function ArchDivider() {
   return (
     <div className="arch-divider" aria-hidden="true">
       <span className="arch-line" />
-      <svg className="arch-motif" viewBox="0 0 36 18" fill="none">
-        <path d="M2 13c4 0 5-6 10-6s6 7 11 7 7-8 11-8" />
-        <circle cx="2" cy="13" r="1" fill="currentColor" />
-        <circle cx="12" cy="7" r="1.2" />
-        <circle cx="23" cy="14" r="1.2" />
-        <path d="m34 3 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" fill="currentColor" stroke="none" />
+      <svg className="arch-motif" viewBox="0 0 48 20" fill="none">
+        <path d="M3 16h42M7 16c5-7 10-11 17-11s12 4 17 11" />
+        <path d="M12 16v-3m24 3v-3" />
+        <circle cx="7" cy="16" r="1.2" fill="currentColor" />
+        <circle cx="24" cy="5" r="1.5" fill="var(--paper)" />
+        <circle cx="41" cy="16" r="1.2" fill="currentColor" />
       </svg>
       <span className="arch-line" />
     </div>
@@ -164,7 +164,7 @@ export default function AboutAgentXPage() {
       <a className="skip-link" href="#main">Skip to content</a>
       <EventHeader registrationOpen={registrationOpen} />
 
-      <main id="main" className="about-page-main">
+      <main id="main" className="about-page-main" tabIndex={-1}>
         {/* HERO SECTION */}
         <section className="about-hero section-wrap">
           <div className="about-hero-copy">

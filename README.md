@@ -16,7 +16,7 @@ Open [http://localhost:3001](http://localhost:3001). In development, open the Ag
 - `/` is **Field Notes**, the warm editorial direction.
 - `/foundry` redirects to `/`; Field Notes is the selected public direction.
 
-The landing page follows the approved Field Notes reference, with an opening logo transition and two custom ink icons for the tracks.
+The landing page follows the approved Field Notes reference, with a short, non-blocking first-load hero entrance and two custom ink icons for the tracks.
 
 ## Production
 
@@ -29,13 +29,13 @@ npm start
 
 Deploy the repository to Vercel with the default Next.js settings. No environment variables are required.
 
-### Intro smoke check
+### First-load motion check
 
 This project has no browser-test runner, so check the intro in a browser after changing it:
 
-- With normal motion enabled, load `/` from the top. Confirm the logo intro appears and the page becomes interactive after it finishes.
-- Reload and use **Skip intro**, then reload and press **Escape**. Each path should close the overlay, restore the page, and return focus to the AgentX home link.
-- Enable the operating system's reduced-motion setting and reload `/`. The intro should not appear, and navigation should remain available.
+- With normal motion enabled, load `/` from the top. Confirm the hero copy, artwork, and track links enter in a short stagger while navigation remains usable.
+- Load a section hash or return with browser back/forward. Confirm the entrance is skipped.
+- Enable the operating system's reduced-motion setting and reload `/`. Confirm the page is immediately visible and fragment links move without smooth scrolling.
 
 ## Event configuration
 

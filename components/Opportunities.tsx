@@ -57,8 +57,9 @@ export default function Opportunities() {
             </button>
           ))}
         </div>
+        <p className="sr-only" aria-live="polite" aria-atomic="true">{opportunity.label}: {opportunity.place} selected.</p>
       </div>
-      <article className="opportunity-story" aria-live="polite" aria-atomic="true">
+      <article className="opportunity-story">
         <div className="opportunity-art">
           <Image src={opportunity.image} alt={opportunity.alt} width={1200} height={896} sizes="(max-width: 900px) 100vw, 55vw" />
           <svg aria-hidden="true" className="opportunity-sparkle opportunity-sparkle-one" viewBox="0 0 24 24" fill="none"><path d="M12 2 14 10l8 2-8 2-2 8-2-8-8-2 8-2 2-8Z" /></svg>
