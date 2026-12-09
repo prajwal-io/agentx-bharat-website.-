@@ -568,3 +568,761 @@
 @media(max-width:900px){
   .site-field-notes .menu-toggle,.site-field-notes .site-nav{left:auto;right:16px;transform:none}
 }
+
+/* ==========================================================================
+   ABOUT AGENTX BHARAT (/about-agentx)
+   ========================================================================== */
+.about-page .about-page-main{
+  animation:about-page-enter .48s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes about-page-enter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.about-page .about-hero{
+  display:grid;
+  grid-template-columns:minmax(360px,.92fr) minmax(0,1.08fr);
+  gap:32px 48px;
+  align-items:center;
+  padding-top:24px;
+  padding-bottom:96px;
+}
+.about-page .about-back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:22px;
+  font:600 11px/1 var(--mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .18s ease;
+}
+.about-page .about-back-link .arrow-back{width:14px;height:14px;transition:transform .2s cubic-bezier(0.16,1,0.3,1)}
+.about-page .about-back-link:hover{color:var(--blue)}
+.about-page .about-back-link:hover .arrow-back{transform:translateX(-3px)}
+
+.about-page .about-hero h1{
+  max-width:650px;
+  margin:0 0 20px;
+  font-size:clamp(46px,5.2vw,76px);
+  font-weight:800;
+  line-height:.96;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.about-page .about-hero h1 em{
+  font-family:var(--serif);
+  font-weight:400;
+  font-style:italic;
+  color:var(--blue);
+}
+.about-page .about-hero-supporting{
+  max-width:540px;
+  margin:0 0 24px;
+  font:italic 400 clamp(19px,1.75vw,24px)/1.42 var(--serif);
+  color:#2b2926;
+}
+.about-page .about-hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px 26px;
+  margin-bottom:26px;
+}
+.about-page .about-inline-link{margin-top:0}
+.about-page .about-inline-link:hover .arrow-diagonal{transform:translate(2px,-2px)}
+.about-page .about-hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  font:500 11px/1.4 var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.about-page .about-hero-visual{
+  position:relative;
+  padding:12px;
+  border:1px solid rgba(23,23,23,.16);
+  background:#ede8db;
+  box-shadow:10px 12px 0 rgba(201,154,70,.16),0 18px 40px rgba(23,23,23,.06);
+  animation:about-hero-visual-in .72s .1s cubic-bezier(0.16,1,0.3,1) both;
+}
+.about-page .about-hero-copy{
+  animation:about-hero-copy-in .64s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes about-hero-copy-in{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes about-hero-visual-in{
+  from{opacity:0;transform:translateY(16px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.about-page .about-hero-frame{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  border:1px solid rgba(23,23,23,.12);
+  background:#f2eee3;
+}
+.about-page .about-hero-art{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .7s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .about-hero-visual:hover .about-hero-art{transform:scale(1.022)}
+.about-page .about-hero-caption{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 16px;
+  padding:12px 6px 4px;
+}
+.about-page .about-hero-caption span{
+  font:600 10px var(--mono);
+  letter-spacing:.1em;
+  color:var(--gold-ink);
+}
+.about-page .about-hero-caption strong{
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* Shared About Section Headings */
+.about-page .about-section-lead{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:24px 6%;
+  align-items:end;
+  padding:46px 0 42px;
+}
+.about-page .about-section-lead h2,
+.about-page .purpose-copy h2,
+.about-page .takeaways-intro h2{
+  margin:0;
+  font-size:clamp(38px,4.5vw,62px);
+  line-height:.98;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+.about-page .about-lead-copy,
+.about-page .experience-intro p{
+  margin:0;
+  max-width:520px;
+  font-size:15.5px;
+  line-height:1.78;
+  color:#4f4c46;
+}
+.about-page .experience-intro p+p{margin-top:14px}
+.about-page .about-clarifier{
+  margin:22px 0 0;
+  font:500 11px/1.6 var(--mono);
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+/* Section 01 — The Opportunity */
+.about-page .about-opportunity{padding-bottom:112px}
+.about-page .opportunity-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
+}
+.about-page .opportunity-card{
+  display:flex;
+  flex-direction:column;
+  background:rgba(245,242,233,.72);
+  border:1px solid var(--line);
+  transition:transform .26s cubic-bezier(0.16,1,0.3,1),border-color .24s ease,background-color .24s ease,box-shadow .26s ease,opacity .55s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .opportunity-media{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:#ebe6d8;
+  border-bottom:1px solid var(--line);
+}
+.about-page .opportunity-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .6s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .opportunity-body{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:20px 20px 24px;
+}
+.about-page .opportunity-index{
+  font:600 10px var(--mono);
+  letter-spacing:.09em;
+  color:var(--gold-ink);
+  margin-bottom:10px;
+}
+.about-page .opportunity-body h3{
+  margin:0 0 10px;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.about-page .opportunity-body p{
+  margin:0;
+  font-size:14px;
+  line-height:1.68;
+  color:#524f49;
+}
+@media(hover:hover){
+  .about-page .opportunity-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(201,154,70,.8);
+    background:#faf8f2;
+    box-shadow:0 14px 28px rgba(23,23,23,.06);
+  }
+  .about-page .opportunity-card:hover .opportunity-img{transform:scale(1.045)}
+}
+
+/* Section 02 — Our Purpose */
+.about-page .about-purpose{padding-bottom:96px}
+.about-page .purpose-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px 6%;
+  align-items:center;
+  padding-top:46px;
+}
+.about-page .purpose-copy h2{margin-bottom:26px}
+.about-page .purpose-copy p{
+  max-width:530px;
+  margin:0 0 16px;
+  font-size:15.5px;
+  line-height:1.8;
+  color:#4f4c46;
+}
+.about-page .purpose-highlight{
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:600;
+  color:var(--gold-ink);
+  border-bottom:1.5px solid rgba(201,154,70,.72);
+  padding-bottom:1px;
+}
+.about-page .purpose-pillars{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:30px;
+  padding-top:22px;
+  border-top:1px solid var(--line);
+  max-width:530px;
+}
+.about-page .purpose-pillar{
+  display:grid;
+  gap:4px;
+  padding:12px 14px;
+  background:rgba(235,230,216,.55);
+  border:1px solid rgba(201,154,70,.42);
+}
+.about-page .purpose-pillar span{
+  font:600 10px var(--mono);
+  letter-spacing:.1em;
+  color:var(--gold-ink);
+}
+.about-page .purpose-pillar strong{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:19px;
+  font-weight:500;
+  color:var(--blue);
+}
+.about-page .purpose-visual{
+  display:grid;
+  gap:12px;
+}
+.about-page .purpose-frame{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  padding:10px;
+  background:#ede8db;
+  border:1px solid rgba(23,23,23,.16);
+  box-shadow:8px 10px 0 rgba(201,154,70,.15);
+}
+.about-page .purpose-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border:1px solid rgba(23,23,23,.12);
+  transition:transform .6s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .purpose-frame:hover .purpose-img{transform:scale(1.025)}
+.about-page .purpose-caption{
+  margin:0;
+  font:italic 400 13px/1.5 var(--serif);
+  color:var(--muted);
+}
+
+/* Section 03 — The Experience (Explore -> Build -> Showcase) */
+.about-page .about-experience{padding-bottom:112px}
+.about-page .stages-progression{
+  display:grid;
+  grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.about-page .stage-step-wrap{display:contents}
+.about-page .stage-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:18px;
+  padding:30px 26px;
+  background:#efeadd;
+  border:1px solid rgba(23,23,23,.16);
+  transition:transform .24s cubic-bezier(0.16,1,0.3,1),border-color .24s ease,box-shadow .24s ease;
+}
+.about-page .stage-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.about-page .stage-num{
+  font:600 12px var(--mono);
+  letter-spacing:.1em;
+  color:var(--gold-ink);
+}
+.about-page .stage-divider-dot{
+  width:20px;
+  height:1px;
+  background:var(--gold);
+}
+.about-page .stage-head h3{
+  margin:0;
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--blue);
+}
+.about-page .stage-card p{
+  margin:0;
+  font-size:15px;
+  line-height:1.7;
+  color:#45423c;
+}
+.about-page .stage-connector{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+}
+.about-page .stage-connector-svg{width:52px;height:20px;overflow:visible}
+.about-page .stage-connector-line{
+  stroke:var(--gold);
+  stroke-width:1.6;
+  stroke-dasharray:54;
+  stroke-dashoffset:54;
+  transition:stroke-dashoffset .8s .22s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .stage-connector-head{
+  stroke:var(--gold);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:0;
+  transition:opacity .35s .68s ease;
+}
+.about-page .about-experience[data-revealed="true"] .stage-connector-line{stroke-dashoffset:0}
+.about-page .about-experience[data-revealed="true"] .stage-connector-head{opacity:1}
+@media(hover:hover){
+  .about-page .stage-card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(201,154,70,.75);
+    box-shadow:0 12px 24px rgba(23,23,23,.05);
+  }
+}
+
+/* Section 04 — Who Can Join (5 Balanced Cards) */
+.about-page .about-who{padding-bottom:112px}
+.about-page .profiles-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:20px;
+}
+.about-page .profile-card{
+  grid-column:span 2;
+  display:flex;
+  flex-direction:column;
+  padding:28px 26px;
+  background:rgba(245,242,233,.72);
+  border:1px solid var(--line);
+  transition:transform .24s cubic-bezier(0.16,1,0.3,1),border-color .24s ease,background-color .24s ease,box-shadow .24s ease,opacity .55s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .profile-card:nth-child(4),
+.about-page .profile-card:nth-child(5){
+  grid-column:span 3;
+}
+.about-page .profile-icon-wrap{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  margin-bottom:20px;
+  background:#efeadd;
+  border:1px solid rgba(201,154,70,.45);
+  color:var(--blue);
+  transition:background-color .22s ease,color .22s ease,border-color .22s ease;
+}
+.about-page .profile-icon-wrap svg{
+  width:24px;
+  height:24px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.about-page .profile-index{
+  font:600 10px var(--mono);
+  letter-spacing:.1em;
+  color:var(--gold-ink);
+  margin-bottom:8px;
+}
+.about-page .profile-card h3{
+  margin:0 0 10px;
+  font-size:20px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.about-page .profile-card p{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.7;
+  color:#524f49;
+}
+@media(hover:hover){
+  .about-page .profile-card:hover{
+    transform:translateY(-3px);
+    background:#faf8f2;
+    border-color:rgba(201,154,70,.75);
+    box-shadow:0 12px 26px rgba(23,23,23,.05);
+  }
+  .about-page .profile-card:hover .profile-icon-wrap{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--paper);
+  }
+}
+
+/* Section 05 — What Can You Expect (6 Highlights Grid) */
+.about-page .about-expect{padding-bottom:112px}
+.about-page .about-expect .about-section-lead{grid-template-columns:1fr}
+.about-page .expect-highlights-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.about-page .expect-highlight-card{
+  display:flex;
+  flex-direction:column;
+  min-height:208px;
+  padding:26px 24px;
+  background:#efeadd;
+  border:1px solid rgba(23,23,23,.14);
+  transition:transform .24s cubic-bezier(0.16,1,0.3,1),border-color .24s ease,background-color .24s ease,box-shadow .24s ease,opacity .55s cubic-bezier(0.16,1,0.3,1);
+}
+.about-page .expect-highlight-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
+}
+.about-page .expect-highlight-num{
+  font:600 11px var(--mono);
+  letter-spacing:.1em;
+  color:var(--gold-ink);
+}
+.about-page .expect-highlight-icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(201,154,70,.45);
+  background:rgba(245,242,233,.7);
+  color:var(--blue);
+}
+.about-page .expect-highlight-icon svg{
+  width:20px;
+  height:20px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.about-page .expect-highlight-card h3{
+  margin:0 0 10px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--ink);
+}
+.about-page .expect-highlight-card p{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.68;
+  color:#4f4c46;
+}
+@media(hover:hover){
+  .about-page .expect-highlight-card:hover{
+    transform:translateY(-3px);
+    background:#f7f4eb;
+    border-color:rgba(201,154,70,.75);
+    box-shadow:0 12px 24px rgba(23,23,23,.05);
+  }
+}
+
+/* Section 06 — Beyond the Buildathon (Takeaways) */
+.about-page .about-takeaways{padding-bottom:112px}
+.about-page .takeaways-layout{
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  gap:40px 7%;
+  padding-top:46px;
+  align-items:start;
+}
+.about-page .takeaways-intro h2{margin-bottom:22px}
+.about-page .takeaways-intro p{
+  max-width:480px;
+  margin:0 0 32px;
+  font-size:15.5px;
+  line-height:1.8;
+  color:#4f4c46;
+}
+.about-page .takeaways-schematic{
+  padding:22px 22px 16px;
+  background:#efeadd;
+  border:1px solid rgba(201,154,70,.45);
+  max-width:420px;
+}
+.about-page .takeaways-schematic svg{width:100%;height:auto;display:block}
+.about-page .takeaways-schematic span{
+  display:block;
+  margin-top:10px;
+  font:500 10px var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.about-page .takeaways-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-top:1px solid var(--line);
+}
+.about-page .takeaway-row{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) 24px;
+  gap:18px;
+  align-items:center;
+  padding:22px 12px;
+  border-bottom:1px solid var(--line);
+  transition:background-color .18s ease,padding-left .2s ease;
+}
+.about-page .takeaway-num{
+  font:600 12px var(--mono);
+  letter-spacing:.08em;
+  color:var(--gold-ink);
+}
+.about-page .takeaway-content h3{
+  margin:0 0 4px;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.about-page .takeaway-content p{
+  margin:0;
+  font-size:14px;
+  line-height:1.65;
+  color:#524f49;
+}
+.about-page .takeaway-mark{
+  font-size:16px;
+  color:var(--gold-ink);
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1),color .18s ease;
+}
+@media(hover:hover){
+  .about-page .takeaway-row:hover{
+    background:rgba(201,154,70,.07);
+    padding-left:18px;
+  }
+  .about-page .takeaway-row:hover .takeaway-mark{
+    transform:translateX(3px);
+    color:var(--blue);
+  }
+}
+
+/* Final Call-to-Action Section */
+.about-page .about-cta{padding-bottom:112px}
+.about-page .about-cta-inner{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:36px 5%;
+  align-items:center;
+  padding:64px 7%;
+  background:radial-gradient(circle at 86% 24%,rgba(201,154,70,.16),transparent 52%),var(--blue);
+  color:var(--paper);
+  box-shadow:0 20px 44px rgba(16,46,94,.16);
+}
+.about-page .about-cta-inner::before{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(201,154,70,.28);
+  pointer-events:none;
+}
+.about-page .about-cta-copy{position:relative;z-index:1}
+.about-page .about-cta-copy .eyebrow{color:#d9c497;margin-bottom:20px}
+.about-page .about-cta-copy h2{
+  margin:0 0 20px;
+  font-size:clamp(36px,4.4vw,58px);
+  line-height:1.02;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.about-page .about-cta-copy h2 em{color:#d6bd8a}
+.about-page .about-cta-supporting{
+  max-width:470px;
+  margin:0 0 28px;
+  font-size:15.5px;
+  line-height:1.72;
+  color:rgba(245,242,233,.84);
+}
+.about-page .about-cta-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:14px 16px;
+}
+.about-page .about-cta-primary{
+  border-radius:7px;
+  font-size:14px;
+  padding:0 22px;
+}
+.about-page .about-cta-primary:hover{background:#fff;color:var(--blue-deep)}
+.about-page .about-cta-primary:hover .arrow{transform:translateX(3px)}
+.about-page .button-gold-outline{
+  min-height:48px;
+  border:1px solid rgba(217,196,151,.55);
+  border-radius:7px;
+  color:var(--paper);
+  background:rgba(245,242,233,.06);
+  font-size:13px;
+}
+.about-page .button-gold-outline:hover{
+  background:rgba(245,242,233,.14);
+  border-color:#d9c497;
+}
+.about-page .button-gold-outline:hover .arrow{transform:translateX(3px)}
+.about-page .about-cta-visual{position:relative;z-index:1;display:flex;justify-content:center}
+.about-page .about-cta-artwork{width:min(380px,100%);height:auto;display:block}
+
+/* Staggered card reveals when scroll-ready */
+html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .opportunity-card,
+html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .profile-card,
+html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-highlight-card{
+  opacity:0;
+  transform:translateY(18px);
+}
+.about-page [data-reveal="true"] .opportunity-card,
+.about-page [data-reveal="true"] .profile-card,
+.about-page [data-reveal="true"] .expect-highlight-card{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:1100px){
+  .about-page .about-hero{grid-template-columns:1fr .98fr;gap:28px 34px;padding-bottom:76px}
+  .about-page .opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .about-page .expect-highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-page .about-cta-inner{grid-template-columns:1fr .75fr;padding:52px 5%}
+}
+
+@media(max-width:900px){
+  .about-page .about-hero{grid-template-columns:1fr;gap:32px;padding-top:12px;padding-bottom:72px}
+  .about-page .about-section-lead,
+  .about-page .purpose-split,
+  .about-page .takeaways-layout,
+  .about-page .about-cta-inner{grid-template-columns:1fr;gap:28px}
+  .about-page .about-section-lead{padding:36px 0 32px}
+  .about-page .stages-progression{grid-template-columns:1fr;gap:14px}
+  .about-page .stage-connector{
+    width:100%;
+    height:40px;
+  }
+  .about-page .stage-connector-svg{transform:rotate(90deg)}
+  .about-page .profiles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-page .profile-card{grid-column:span 1}
+  .about-page .profile-card:nth-child(4),
+  .about-page .profile-card:nth-child(5){grid-column:span 1}
+  .about-page .profile-card:nth-child(5){grid-column:1/-1}
+  .about-page .about-cta-visual{justify-content:flex-start}
+}
+
+@media(max-width:767px){
+  .about-page .about-hero h1{font-size:clamp(38px,10.5vw,56px)}
+  .about-page .about-hero-supporting{font-size:18.5px}
+  .about-page .about-hero-actions{gap:14px 20px}
+  .about-page .about-hero-visual{padding:8px;box-shadow:6px 8px 0 rgba(201,154,70,.16)}
+  .about-page .about-opportunity,
+  .about-page .about-purpose,
+  .about-page .about-experience,
+  .about-page .about-who,
+  .about-page .about-expect,
+  .about-page .about-takeaways,
+  .about-page .about-cta{padding-bottom:78px}
+  .about-page .opportunity-grid,
+  .about-page .profiles-grid,
+  .about-page .expect-highlights-grid{grid-template-columns:1fr;gap:16px}
+  .about-page .profile-card:nth-child(5){grid-column:auto}
+  .about-page .purpose-pillars{grid-template-columns:1fr;gap:10px}
+  .about-page .takeaway-row{grid-template-columns:34px minmax(0,1fr) 20px;gap:12px;padding:18px 8px}
+  .about-page .about-cta-inner{padding:42px 22px}
+  .about-page .about-cta-actions .button{width:100%;justify-content:center}
+}
+.about-page{--serif:Georgia,serif}
+.site-field-notes .organizers-section{width:min(1450px,calc(100% - 80px));margin-top:44px;padding:56px 0;border-block:1px solid rgba(201,154,70,.55)}
+.site-field-notes .org-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.site-field-notes .org-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+.site-field-notes .org-logo-stage{width:100%;height:190px;display:flex;align-items:center;justify-content:center}
+.site-field-notes .org-logo-b2b{width:270px;max-width:100%;height:auto;object-fit:contain}
+.site-field-notes .org-logo-cv{width:190px;height:190px;max-width:100%;object-fit:contain}
+.site-field-notes .org-desc{max-width:435px;margin:24px 0 0;font-size:15px;line-height:1.7;text-align:center;color:#36332e}
+.site-field-notes .org-presented{align-self:center;display:flex;align-items:center;gap:14px;padding:12px 0}
+.site-field-notes .org-presented-wing{width:clamp(20px,3vw,44px);height:1px;background:var(--gold)}
+.site-field-notes .org-presented-title{font:italic 500 clamp(22px,2vw,29px)/1.2 Georgia,serif;letter-spacing:.04em;white-space:nowrap;color:#23221f}
+.site-field-notes .manifesto-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:26px}
+.site-field-notes .manifesto-discover{border-radius:7px;padding-inline:22px;font-size:13px}
+.site-field-notes .manifesto-actions .text-link{margin-top:0}
+.site-field-notes .manifesto-visual{margin:54px 0 0;padding:12px;background:#ede8db;border:1px solid rgba(23,23,23,.16);box-shadow:10px 12px 0 rgba(201,154,70,.16),0 18px 40px rgba(23,23,23,.06)}
+.site-field-notes .manifesto-visual-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(23,23,23,.12);background:#f2eee3}
+.site-field-notes .manifesto-art{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.site-field-notes .manifesto-visual-caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 28px;padding:14px 4px 2px}
+.site-field-notes .manifesto-visual-caption span{font:10px var(--mono);letter-spacing:.1em;color:var(--blue)}
+.site-field-notes .manifesto-visual-caption strong{max-width:72ch;font-size:13px;font-weight:500;line-height:1.6;color:#514e49}
+@media(hover:hover){.site-field-notes .manifesto-visual:hover .manifesto-art{transform:scale(1.018)}}
+@media(max-width:900px){.site-field-notes .org-grid{grid-template-columns:1fr;gap:20px}.site-field-notes .org-logo-stage{height:150px}.site-field-notes .org-logo-b2b{width:220px}.site-field-notes .org-logo-cv{width:150px;height:150px}.site-field-notes .org-presented{order:2}.site-field-notes .org-col-cv{order:3}}
+@media(max-width:767px){.site-field-notes .organizers-section{width:calc(100% - 32px);margin-top:28px;padding:38px 0}.site-field-notes .org-desc{font-size:14px}.site-field-notes .manifesto-actions{flex-direction:column;align-items:flex-start;gap:16px}.site-field-notes .manifesto-visual{margin-top:34px;padding:8px;box-shadow:6px 8px 0 rgba(201,154,70,.16)}.site-field-notes .manifesto-visual-caption{padding:10px 4px 2px}.site-field-notes .manifesto-visual-caption strong{font-size:12px}}
