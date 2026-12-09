@@ -14,6 +14,7 @@ function Arrow() {
 
 export default function EventHeader({ registrationOpen }: { registrationOpen: boolean }) {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [animateIntro, setAnimateIntro] = useState(false);
@@ -33,6 +34,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   }
 
   useLayoutEffect(() => {
+    if (!isHome) return;
     const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (
       (!location.hash || location.hash === "#home") &&
@@ -42,7 +44,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     ) {
       setAnimateIntro(true);
     }
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -160,7 +162,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
         document.body
       )}
       <nav ref={navRef} id="site-nav" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation" inert={animateIntro} aria-hidden={animateIntro}>
-        {navigation.map(([label, id]) => <a key={id} className={activeSection === id ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
+        {navigation.map(([label, id]) => <a key={id} className={isHome && activeSection === id ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={isHome && activeSection === id ? "location" : undefined}>{label}</a>)}
         <a className="nav-cta" href={registrationOpen ? event.registrationUrl : sectionHref("registration")} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
       </nav>
     </header>
