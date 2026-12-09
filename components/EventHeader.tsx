@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { event, navigation } from "@/lib/event";
@@ -12,6 +13,7 @@ function Arrow() {
 }
 
 export default function EventHeader({ registrationOpen }: { registrationOpen: boolean }) {
+  const pathname = usePathname();
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [animateIntro, setAnimateIntro] = useState(false);
@@ -23,6 +25,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   const navRef = useRef<HTMLElement>(null);
   const gradientId = "agentx-intro-ink";
   const logoPath = "/logos/agentx-bharat-transparent.png";
+  const sectionHref = (id: string) => `${pathname === "/" ? "" : "/"}#${id}`;
 
   function finishIntro() {
     restoreIntroFocus.current = introRef.current?.contains(document.activeElement) ?? false;
@@ -127,7 +130,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
 
   return (
     <header className="site-header">
-      <a className="brand-mark" href="#home" aria-label="AgentX Bharat home"><Image ref={logoRef} className="brand-logo" src={logoPath} alt="AgentX Bharat Buildathon" width={400} height={351} priority /></a>
+      <a className="brand-mark" href={sectionHref("home")} aria-label="AgentX Bharat home"><Image ref={logoRef} className="brand-logo" src={logoPath} alt="AgentX Bharat Buildathon" width={400} height={351} priority /></a>
       <button ref={menuRef} className="menu-toggle" type="button" disabled={animateIntro} aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(!menuOpen)}>
         <span>{menuOpen ? "Close" : "Menu"}</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d={menuOpen ? "m6 6 12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
       </button>
@@ -156,8 +159,8 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
         document.body
       )}
       <nav ref={navRef} id="site-nav" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation" inert={animateIntro} aria-hidden={animateIntro}>
-        {navigation.map(([label, id]) => <a key={id} className={activeSection === id ? "active" : ""} href={`#${id}`} onClick={() => setMenuOpen(false)} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
-        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : "#registration"} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
+        {navigation.map(([label, id]) => <a key={id} className={activeSection === id ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
+        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : sectionHref("registration")} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
       </nav>
     </header>
   );
