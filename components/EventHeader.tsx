@@ -6,14 +6,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { event, navigation } from "@/lib/event";
 
-const introDuration = 2400;
+const introDuration = 2100;
 
 function Arrow() {
   return <svg aria-hidden="true" className="arrow arrow-diagonal" viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" /></svg>;
 }
 
 export default function EventHeader({ registrationOpen }: { registrationOpen: boolean }) {
-  const pathname = usePathname();
+  const isHome = usePathname() === "/";
+  const sectionHref = (id: string) => `${isHome ? "" : "/"}#${id}`;
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [animateIntro, setAnimateIntro] = useState(false);
@@ -25,7 +26,6 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   const navRef = useRef<HTMLElement>(null);
   const gradientId = "agentx-intro-ink";
   const logoPath = "/logos/agentx-bharat-transparent.png";
-  const sectionHref = (id: string) => `${pathname === "/" ? "" : "/"}#${id}`;
 
   function finishIntro() {
     restoreIntroFocus.current = introRef.current?.contains(document.activeElement) ?? false;
@@ -33,6 +33,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   }
 
   useLayoutEffect(() => {
+    if (!isHome) return;
     const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     if (
       (!location.hash || location.hash === "#home") &&
@@ -42,9 +43,10 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     ) {
       setAnimateIntro(true);
     }
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
+    if (!isHome || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id); });
     }, { rootMargin: "-24% 0px -64% 0px" });
@@ -53,7 +55,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
       if (section) observer.observe(section);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -159,7 +161,10 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
         document.body
       )}
       <nav ref={navRef} id="site-nav" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation" inert={animateIntro} aria-hidden={animateIntro}>
-        {navigation.map(([label, id]) => <a key={id} className={activeSection === id ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
+        {navigation.map(([label, id]) => {
+          const current = isHome && activeSection === id;
+          return <a key={id} className={current ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={current ? "location" : undefined}>{label}</a>;
+        })}
         <a className="nav-cta" href={registrationOpen ? event.registrationUrl : sectionHref("registration")} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
       </nav>
     </header>
