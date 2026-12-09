@@ -125,7 +125,7 @@ export default function InteractiveDemo() {
 
         <div className="demo-progress" aria-hidden="true"><span style={{ transform: `scaleX(${stage / finalStage})` }} /></div>
 
-        <div className="demo-body" aria-hidden="true">
+        <div className="demo-body">
           <div className="demo-transcript">
             <span className="transcript-tag">CUSTOMER</span>
             <p className="demo-quote">“Hi, do you have a table for four this evening?”</p>

@@ -874,6 +874,13 @@ html.reveal-ready .site-field-notes [data-reveal]:not([data-revealed="true"]){
   position:fixed;
   inset:0;
   z-index:90;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:0;
+  box-sizing:border-box;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -883,6 +890,7 @@ html.reveal-ready .site-field-notes [data-reveal]:not([data-revealed="true"]){
   backdrop-filter:blur(6px);
   animation:ps-backdrop-in .22s ease both;
 }
+.ps-modal-backdrop::backdrop{background:transparent}
 .ps-modal{
   width:min(880px,100%);
   max-height:min(88dvh,840px);

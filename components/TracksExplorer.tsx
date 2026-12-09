@@ -39,6 +39,7 @@ export default function TracksExplorer({ tracks, registrationOpen, registrationU
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const lastOpenedTrackRef = useRef<string | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   const activeTrack = selectedTrackNumber
     ? tracks.find((track) => track.number === selectedTrackNumber) ?? null
@@ -62,24 +63,42 @@ export default function TracksExplorer({ tracks, registrationOpen, registrationU
   useEffect(() => {
     if (!activeTrack) return;
 
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    dialog.showModal();
 
     const focusTimer = requestAnimationFrame(() => {
       closeBtnRef.current?.focus();
     });
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        closeModal();
+    function keepFocusInDialog(event: KeyboardEvent) {
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current!.querySelectorAll<HTMLElement>("button:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const focused = document.activeElement;
+
+      if (!first || !last) {
+        event.preventDefault();
+      } else if (!dialogRef.current!.contains(focused) || (event.shiftKey && focused === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (focused === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
 
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", keepFocusInDialog, true);
     return () => {
       cancelAnimationFrame(focusTimer);
+      document.removeEventListener("keydown", keepFocusInDialog, true);
+      if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeTrack]);
 
@@ -130,19 +149,19 @@ export default function TracksExplorer({ tracks, registrationOpen, registrationU
       </div>
 
       {activeTrack && (
-        <div
+        <dialog
+          ref={dialogRef}
           className="ps-modal-backdrop"
-          role="presentation"
+          aria-labelledby="ps-modal-title"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeModal();
+          }}
           onClick={(event) => {
             if (event.target === event.currentTarget) closeModal();
           }}
         >
-          <div
-            className="ps-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="ps-modal-title"
-          >
+          <div className="ps-modal">
             <div className="ps-modal-topbar">
               <button
                 type="button"
@@ -270,7 +289,7 @@ export default function TracksExplorer({ tracks, registrationOpen, registrationU
               </a>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );
