@@ -45,6 +45,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   }, []);
 
   useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id); });
     }, { rootMargin: "-24% 0px -64% 0px" });
