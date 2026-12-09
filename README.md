@@ -33,8 +33,9 @@ Deploy the repository to Vercel with the default Next.js settings. No environmen
 
 This project has no browser-test runner, so check the intro in a browser after changing it:
 
-- With normal motion enabled, load `/` from the top. Confirm the hero copy, artwork, and track links enter in a short stagger while navigation remains usable.
-- Load a section hash or return with browser back/forward. Confirm the entrance is skipped.
+- With normal motion enabled, load `/` from the top. Confirm the artwork settles first, hero copy and CTA follow in a short stagger, the track band arrives last, and navigation remains immediately usable.
+- Refresh the homepage from any section. Confirm it returns to the hero, clears the section hash, and plays the entrance again.
+- Open a section hash directly or return with browser back/forward. Confirm the entrance is skipped.
 - Enable the operating system's reduced-motion setting and reload `/`. Confirm the page is immediately visible and fragment links move without smooth scrolling.
 
 ## Event configuration

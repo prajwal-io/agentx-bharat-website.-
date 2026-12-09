@@ -13,7 +13,9 @@ function Arrow() {
 }
 
 export default function EventHeader({ registrationOpen }: { registrationOpen: boolean }) {
-  const isHome = usePathname() === "/";
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const isSocialChallenge = pathname === "/social-media-challenge";
   const sectionHref = (id: string) => `${isHome ? "" : "/"}#${id}`;
   const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,20 +27,16 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
     if (!isHome || initialRoute !== "/" || heroIntroPlayed) return;
     heroIntroPlayed = true;
     const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const isReload = navigationEntry?.type === "reload";
     if (
-      (!location.hash || location.hash === "#home") &&
-      window.scrollY < 16 &&
+      (isReload || ((!location.hash || location.hash === "#home") && window.scrollY < 16)) &&
       navigationEntry?.type !== "back_forward" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       const site = document.querySelector(".site-field-notes");
       if (!site) return;
       site.classList.add("hero-intro-active");
-      const timeout = window.setTimeout(() => site.classList.remove("hero-intro-active"), 1050);
-      return () => {
-        window.clearTimeout(timeout);
-        site.classList.remove("hero-intro-active");
-      };
+      window.setTimeout(() => site.classList.remove("hero-intro-active"), 1050);
     }
   }, [isHome]);
 
@@ -86,6 +84,10 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
           const current = isHome && activeSection === id;
           return <a key={id} className={current ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={current ? "location" : undefined}>{label}</a>;
         })}
+        <a className={`social-challenge-nav${isSocialChallenge ? " active" : ""}`} href="/social-media-challenge" onClick={() => setMenuOpen(false)} aria-current={isSocialChallenge ? "page" : undefined}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.8-2 2.2-3 4.5-3s3.7 1 4.5 3M8 6h.01"/></svg>
+          <span>Social Media Challenge</span>
+        </a>
         <a className="nav-cta" href={registrationOpen ? event.registrationUrl : sectionHref("registration")} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
       </nav>
     </header>
