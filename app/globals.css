@@ -857,7 +857,8 @@
 .home-page .contact-heading h2 { margin: 0; font-size: clamp(43px, 5.8vw, 75px); }
 .home-page .contact-heading p { max-width: 34ch; margin: 0; color: #5c5952; font-size: 15px; line-height: 1.65; }
 .home-page .contact-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; max-width: 560px; margin-inline: auto; }
-.home-page .contact-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 132px; padding: 22px 25px; overflow: hidden; border: 1px solid rgba(23, 58, 112, .14); background: linear-gradient(128deg, rgba(255, 255, 255, .58) 0%, rgba(235, 230, 216, .54) 56%, rgba(201, 154, 70, .16) 100%); box-shadow: inset 0 1px rgba(255, 255, 255, .7), 0 8px 24px rgba(42, 37, 25, .035); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; }
+.home-page .contact-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 132px; padding: 22px 25px; overflow: hidden; border: 1px solid rgba(23, 58, 112, .14); background: linear-gradient(128deg, rgba(255, 255, 255, .58) 0%, rgba(235, 230, 216, .54) 56%, rgba(201, 154, 70, .16) 100%); box-shadow: inset 0 1px rgba(255, 255, 255, .7), 0 8px 24px rgba(42, 37, 25, .035); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; transition: transform 220ms var(--ease-out), box-shadow 220ms ease, border-color 220ms ease; }
+.home-page .contact-card:hover { transform: translateY(-2px); border-color: rgba(23, 58, 112, .26); box-shadow: inset 0 1px rgba(255, 255, 255, .7), 0 12px 30px rgba(42, 37, 25, .08); }
 .home-page .contact-card .eyebrow { margin: 0 0 6px; color: #72521f; font-size: 11px; }
 .home-page .contact-card h3 { margin: 0; font-size: 21px; line-height: 1.25; }
 .home-page .contact-card a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--blue); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -904,7 +905,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-page .sponsor-cta::before { animation: none; }
-  .home-page .sponsor-cta { transition: none; }
+  .home-page :is(.sponsor-cta, .contact-card) { transition: none; }
+  .home-page .contact-card:hover { transform: none; }
 }
 
 /* Keep the editorial sections on one readable type and spacing rhythm. */

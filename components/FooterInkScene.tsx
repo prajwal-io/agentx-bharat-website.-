@@ -93,7 +93,9 @@ export default function FooterInkScene() {
       <nav className="footer-links" aria-label="Footer navigation">
         <Link href="/about-agentx">Event overview</Link>
         <Link href="/#tracks">Tracks</Link>
+        <Link href="/#sponsors">Sponsors</Link>
         <Link href="/#faq">FAQs</Link>
+        <Link href="/#contact-us">Contact</Link>
       </nav>
       <p ref={creditRef} className="footer-credit">
         <span>made with</span>{" "}
