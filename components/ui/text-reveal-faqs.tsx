@@ -15,7 +15,12 @@ export default function TextRevealFaqs({ registrationOpen }: { registrationOpen:
     {
       id: "tracks",
       question: "What can I build?",
-      answer: `Choose from the public tracks: ${event.tracks.map((track) => track.title).join(", ")}.`,
+      answer: <>Choose from the public tracks: {event.tracks.map((track, index) => (
+        <span key={track.id}>
+          {index === 0 ? "" : index === event.tracks.length - 1 ? ", or " : ", "}
+          <a href={`#${track.id}`}>{track.title}</a>
+        </span>
+      ))}.</>,
     },
     {
       id: "registration",

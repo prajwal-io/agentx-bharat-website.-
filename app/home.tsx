@@ -97,6 +97,14 @@ export default function Home({ variation }: HomeProps) {
                 <div className="track-main">
                   <h3>{track.title}</h3>
                   <p>{track.description}</p>
+                  {track.directions.length > 0 && (
+                    <div className="track-directions-wrap">
+                      <p className="track-directions-label">Possible starting points</p>
+                      <ul className="track-directions" aria-label="Possible starting points">
+                        {track.directions.map((direction) => <li key={direction}>{direction}</li>)}
+                      </ul>
+                    </div>
+                  )}
                   <p className="track-example"><strong>What you could build</strong>{track.example}</p>
                 </div>
                 <Image className="track-illustration" src={track.icon} alt="" width={144} height={144} sizes="(max-width: 767px) 72px, 128px" />
@@ -105,7 +113,7 @@ export default function Home({ variation }: HomeProps) {
           </div>
         </section>
 
-        <section className="sponsor-call section-wrap" aria-labelledby="sponsor-title">
+        <section className="sponsor-call section-wrap" id="sponsors" aria-labelledby="sponsor-title">
           <div className="sponsor-call-copy">
             <p className="eyebrow">Partner with AgentX Bharat</p>
             <h2 id="sponsor-title">Call for <em>sponsors.</em></h2>
@@ -165,6 +173,30 @@ export default function Home({ variation }: HomeProps) {
         <section className="registration section-wrap" id="registration"><div className="registration-inner"><p className="eyebrow">Registration</p><h2>Have a problem<br />worth <em>solving?</em></h2><p>{registrationOpen ? "Registration is open. Use the official form to sign up for the buildathon." : "Registration isn’t open yet. The official sign-up link will be posted here when it is."}</p>{registrationOpen ? <a className="button button-paper" href={event.registrationUrl}>Register for the buildathon<Arrow diagonal /></a> : null}<span className="registration-note">{event.date} <b>·</b> {event.city}</span><div className="registration-mark" aria-hidden="true">AX</div></div></section>
 
         <TextRevealFaqs registrationOpen={registrationOpen} />
+
+        <section className="contact-section section-wrap" id="contact-us" aria-labelledby="contact-title">
+          <div className="section-kicker"><span>Get in touch</span></div>
+          <div className="contact-heading">
+            <h2 id="contact-title">Contact <em>us.</em></h2>
+            <p>Questions about the event? Reach out to our team.</p>
+          </div>
+          <div className="contact-cards">
+            <article className="contact-card">
+              <div>
+                <p className="eyebrow">Event coordinator</p>
+                <h3>Prajwal</h3>
+              </div>
+              <a href="tel:+918106347599" aria-label="Call Prajwal at 81063 47599">81063 47599<Arrow diagonal /></a>
+            </article>
+            <article className="contact-card">
+              <div>
+                <p className="eyebrow">Event team</p>
+                <h3>Sai Deekshith</h3>
+              </div>
+              <a href="tel:+919063889171" aria-label="Call Sai Deekshith at 90638 89171">90638 89171<Arrow diagonal /></a>
+            </article>
+          </div>
+        </section>
       </main>
 
       <footer id="footer" className="site-footer section-wrap">
