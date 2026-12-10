@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   title: `${event.name} | ${event.city} · ${event.date}`,
-  description: `A buildathon for practical AI agents and agentic workflows serving real Indian businesses. ${event.city}, ${event.date}.`,
+  description: `A buildathon exploring AI voice agents, AI video mentoring, and open innovation. ${event.city}, ${event.date}.`,
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: event.name,

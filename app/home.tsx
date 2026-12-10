@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AgentXBharatMark } from "@/components/AgentXBharatMark";
 import EventHeader from "@/components/EventHeader";
 import FooterInkScene from "@/components/FooterInkScene";
+import ScrollRevealObserver from "@/components/ScrollRevealObserver";
 import TextRevealFaqs from "@/components/ui/text-reveal-faqs";
 import { event } from "@/lib/event";
 
@@ -25,6 +26,7 @@ export default function Home({ variation }: HomeProps) {
 
   return (
     <div className={`site site-${variation} home-page`}>
+      <ScrollRevealObserver />
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="launch-card" aria-hidden="true">
         <div className="launch-panel launch-panel-top" />
@@ -62,7 +64,7 @@ export default function Home({ variation }: HomeProps) {
             </div>
           </div>
           <div className="hero-visual"><Image className="hero-art" src="/hero-hyderabad.png" alt="A shopkeeper and customers use a phone at a Hyderabad kirana shop, with Charminar in the distance." width={1536} height={1024} priority sizes="(max-width: 767px) calc(100vw - 32px), 58vw" /><div className="hero-notification"><span>Example reply</span><strong>“I’ve kept 1 kg of rice aside for you.”</strong></div></div>
-          <div className="hero-trackband" id="tracks-preview"><span className="track-label">Tracks</span>{event.tracks.map((track, index) => <a className="hero-track" key={track.id} href={`#${track.id}`}><Image className={index === 0 ? "hero-track-icon hero-track-icon-voice" : "hero-track-icon hero-track-icon-workflow"} src={index === 0 ? "/icons/voice-agent-ink.png" : "/icons/agentic-workflow-simple.png"} alt="" width={72} height={72} /><span>{track.title}</span></a>)}</div>
+          <div className="hero-trackband" id="tracks-preview"><span className="track-label">Tracks</span>{event.tracks.map((track) => <a className="hero-track" key={track.id} href={`#${track.id}`}><Image className="hero-track-icon" src={track.icon} alt="" width={72} height={72} sizes="(max-width: 767px) 48px, 56px" /><span>{track.title}</span></a>)}</div>
         </section>
 
         <section className="manifesto section-wrap" id="about">
@@ -90,13 +92,14 @@ export default function Home({ variation }: HomeProps) {
           <div className="tracks-heading"><h2>Make it <em>matter.</em></h2><p>Build a working prototype around a real business need, then show what it can do.</p></div>
           <div className="track-list">
             {event.tracks.map((track) => (
-              <article className="track-row" id={track.id} key={track.id} tabIndex={-1}>
+              <article className="track-row" id={track.id} key={track.id} tabIndex={-1} data-reveal="track">
                 <span className="track-number">{track.number}</span>
                 <div className="track-main">
                   <h3>{track.title}</h3>
                   <p>{track.description}</p>
                   <p className="track-example"><strong>What you could build</strong>{track.example}</p>
                 </div>
+                <Image className="track-illustration" src={track.icon} alt="" width={144} height={144} sizes="(max-width: 767px) 72px, 128px" />
               </article>
             ))}
           </div>

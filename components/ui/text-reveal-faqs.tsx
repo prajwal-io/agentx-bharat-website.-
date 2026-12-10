@@ -15,7 +15,7 @@ export default function TextRevealFaqs({ registrationOpen }: { registrationOpen:
     {
       id: "tracks",
       question: "What can I build?",
-      answer: "Choose from the public tracks: AI Voice Agents for Small Businesses or Agentic Workflows.",
+      answer: `Choose from the public tracks: ${event.tracks.map((track) => track.title).join(", ")}.`,
     },
     {
       id: "registration",
