@@ -102,6 +102,22 @@ export default function Home({ variation }: HomeProps) {
           </div>
         </section>
 
+        <section className="sponsor-call section-wrap" aria-labelledby="sponsor-title">
+          <div className="sponsor-call-copy">
+            <p className="eyebrow">Partner with AgentX Bharat</p>
+            <h2 id="sponsor-title">Call for <em>sponsors.</em></h2>
+            <p>Put your brand alongside the builders shaping practical AI for Indian businesses. Tell us how you’d like to support the buildathon.</p>
+          </div>
+          <a
+            className="sponsor-cta"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfya838wS4SqYyeQQ42TpCcglE6BdRliNZsCnn02CMMJoaxWw/viewform?usp=preview"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Become a sponsor</span><Arrow diagonal />
+          </a>
+        </section>
+
         <section className="expect section-wrap">
           <div className="section-kicker"><span>What to expect</span></div><div className="expect-grid"><h2>Bring a question.<br /><em>Leave with a build.</em></h2><div><p>Come ready to explore how agentic systems can help real businesses. Pick a track, work through a problem, and shape an idea into something you can show.</p><div className="expect-notes"><span>01 <b>Find the friction</b></span><span>02 <b>Build the response</b></span><span>03 <b>Show what it can do</b></span></div></div></div>
         </section>
