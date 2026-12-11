@@ -119,6 +119,10 @@ export default function Home({ variation }: HomeProps) {
             <h2 id="sponsor-title">Call for <em>sponsors.</em></h2>
             <p>Put your brand alongside the builders shaping practical AI for Indian businesses. Tell us how you’d like to support the buildathon.</p>
           </div>
+          <div className="credit-sponsor" aria-label="Credit sponsor: n8n">
+            <span>Credit sponsor</span>
+            <Image src="/logos/n8n-logo.png" alt="n8n logo" width={237} height={60} sizes="142px" />
+          </div>
           <a
             className="sponsor-cta"
             href="https://docs.google.com/forms/d/e/1FAIpQLSfya838wS4SqYyeQQ42TpCcglE6BdRliNZsCnn02CMMJoaxWw/viewform?usp=preview"

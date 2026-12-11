@@ -820,6 +820,9 @@
 .home-page .sponsor-call .eyebrow { margin-bottom: 16px; color: #72521f; }
 .home-page .sponsor-call h2 { margin: 0 0 16px; font-size: clamp(36px, 5vw, 62px); }
 .home-page .sponsor-call-copy > p:last-child { max-width: 54ch; margin: 0 auto; color: #514e49; font-size: 16px; line-height: 1.65; }
+.home-page .credit-sponsor { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 12px 20px; border: 1px solid rgba(23, 58, 112, .12); border-radius: 18px; background: rgba(255, 255, 255, .72); box-shadow: inset 0 1px rgba(255, 255, 255, .8), 0 8px 22px rgba(42, 37, 25, .045); }
+.home-page .credit-sponsor > span { color: #72521f; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.home-page .credit-sponsor img { display: block; width: 142px; height: auto; }
 .home-page .sponsor-cta {
   position: relative;
   display: inline-flex;
@@ -883,6 +886,8 @@
 @media (max-width: 767px) {
   .home-page .sponsor-call { gap: 24px; margin-top: -38px; margin-bottom: 92px; padding: 26px 22px; }
   .home-page .sponsor-call-copy > p:last-child { font-size: 15px; }
+  .home-page .credit-sponsor { gap: 14px; padding: 11px 15px; }
+  .home-page .credit-sponsor img { width: 126px; }
   .home-page .sponsor-cta { min-height: 54px; }
   .home-page .contact-section { padding-bottom: var(--section-gap-mobile); }
   .home-page .contact-heading { padding: 32px 0 22px; }
