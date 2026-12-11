@@ -475,9 +475,9 @@ export default function AboutAgentXPage() {
                     Register for AgentX <Arrow diagonal />
                   </a>
                 ) : (
-                  <Link className="button button-gold-outline" href="/#registration">
-                    Registration opening soon <Arrow />
-                  </Link>
+                  <a className="button button-gold-outline" href={event.registrationUpdatesUrl} target="_blank" rel="noopener noreferrer">
+                    Get registration updates <Arrow diagonal />
+                  </a>
                 )}
               </div>
               <span className="registration-note">{event.date} <b>·</b> {event.city}</span>

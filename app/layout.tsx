@@ -78,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
       window.addEventListener("pagehide", finish, options);
       window.addEventListener("hashchange", finish, options);
+      document.addEventListener("pointerdown", finish, options);
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape" || event.key === "Tab") finish();
       }, options);

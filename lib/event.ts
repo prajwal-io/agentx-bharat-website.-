@@ -10,6 +10,7 @@ export const event = {
   city: "Hyderabad, India",
   theme: "Build AI agents for real Indian businesses.",
   registrationUrl: "",
+  registrationUpdatesUrl: "https://wa.me/918106347599?text=Hi%2C%20I%E2%80%99d%20like%20updates%20when%20registration%20opens%20for%20AgentX%20Bharat%20Buildathon.",
   venue: "To be announced",
   tracks: [
     {
@@ -34,10 +35,10 @@ export const event = {
       id: "open-innovation",
       number: "03",
       title: "Open Innovation",
-      description: "Choose a problem you care about and prototype an original AI solution with practical value. Any field is open; these are just starting points.",
+      description: "Start with a problem from either of the other tracks, or bring a problem statement of your own. Build an original AI solution and present a working prototype.",
       example: "A multilingual assistant that makes an everyday service easier to understand and use.",
       icon: "/icons/track-open-innovation.webp",
-      directions: ["Education", "Local services", "Accessibility"],
+      directions: ["AI voice agents", "AI video mentors", "Your own problem statement"],
     },
   ],
 } as const;

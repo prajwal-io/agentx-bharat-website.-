@@ -25,7 +25,7 @@ export default function TextRevealFaqs({ registrationOpen }: { registrationOpen:
     {
       id: "registration",
       question: "How do I register?",
-      answer: registrationOpen ? <>Sign up through the <a className="text-link" href={event.registrationUrl}>official registration form</a>.</> : "Registration details have not been announced yet. Check back here for the official link.",
+      answer: registrationOpen ? <>Sign up through the <a className="text-link" href={event.registrationUrl}>official registration form</a>.</> : <>Registration details have not been announced yet. <a className="text-link" href={event.registrationUpdatesUrl} target="_blank" rel="noopener noreferrer">Ask to be notified on WhatsApp</a>.</>,
     },
     {
       id: "workshop",

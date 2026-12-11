@@ -20,6 +20,12 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   const navRef = useRef<HTMLElement>(null);
   const logoPath = "/logos/agentx-bharat-transparent.png";
 
+  function closeMenuAfterNavigation() {
+    if (!menuOpen) return;
+    setMenuOpen(false);
+    requestAnimationFrame(() => menuRef.current?.focus());
+  }
+
   useEffect(() => {
     if (!isHome || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver((entries) => {
@@ -62,13 +68,13 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
       <nav ref={navRef} id="site-nav" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
         {navigation.map(([label, id]) => {
           const current = isHome && activeSection === id;
-          return <a key={id} className={current ? "active" : ""} href={sectionHref(id)} onClick={() => setMenuOpen(false)} aria-current={current ? "location" : undefined}>{label}</a>;
+          return <a key={id} className={current ? "active" : ""} href={sectionHref(id)} onClick={closeMenuAfterNavigation} aria-current={current ? "location" : undefined}>{label}</a>;
         })}
-        <a className={`social-challenge-nav${isSocialChallenge ? " active" : ""}`} href="/social-media-challenge" onClick={() => setMenuOpen(false)} aria-current={isSocialChallenge ? "page" : undefined}>
+        <a className={`social-challenge-nav${isSocialChallenge ? " active" : ""}`} href="/social-media-challenge" onClick={closeMenuAfterNavigation} aria-current={isSocialChallenge ? "page" : undefined}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.8-2 2.2-3 4.5-3s3.7 1 4.5 3M8 6h.01"/></svg>
           <span>Social Media Challenge</span>
         </a>
-        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : sectionHref("registration")} onClick={() => setMenuOpen(false)}>{registrationOpen ? "Register" : "Registration soon"}<Arrow /></a>
+        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : event.registrationUpdatesUrl} target={registrationOpen ? undefined : "_blank"} rel={registrationOpen ? undefined : "noopener noreferrer"} onClick={closeMenuAfterNavigation}>{registrationOpen ? "Register" : "Get updates"}<Arrow /></a>
       </nav>
     </header>
   );

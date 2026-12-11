@@ -60,7 +60,11 @@ export default function Home({ variation }: HomeProps) {
               <a className="button button-blue hero-register" href={registrationOpen ? event.registrationUrl : "#tracks"}>
                 {registrationOpen ? "Register for the buildathon" : "Explore the tracks"}<Arrow diagonal={registrationOpen} />
               </a>
-              {!registrationOpen && <span className="hero-registration-status">Registration opens soon</span>}
+              {!registrationOpen && (
+                <a className="hero-registration-status" href={event.registrationUpdatesUrl} target="_blank" rel="noopener noreferrer">
+                  Get registration updates<Arrow diagonal />
+                </a>
+              )}
             </div>
           </div>
           <div className="hero-visual"><Image className="hero-art" src="/hero-hyderabad.png" alt="A shopkeeper and customers use a phone at a Hyderabad kirana shop, with Charminar in the distance." width={1536} height={1024} priority sizes="(max-width: 767px) calc(100vw - 32px), 58vw" /><div className="hero-notification"><span>Example reply</span><strong>“I’ve kept 1 kg of rice aside for you.”</strong></div></div>
@@ -159,29 +163,36 @@ export default function Home({ variation }: HomeProps) {
           </div>
         </section>
 
-        <section className="people section-wrap" id="organizers" aria-label="Organizers">
-          <div className="section-kicker"><span>Organizers</span></div>
+        <section className="people section-wrap" id="organizers" aria-labelledby="organizers-title">
+          <div className="section-kicker"><span>Meet the organizers</span><span>Hyderabad · {event.dateParts.year}</span></div>
+          <div className="organizer-intro">
+            <h2 id="organizers-title">Two communities.<br /><em>One buildathon.</em></h2>
+            <p>BacktoBase and Code Viveks bring practical learning and student-led building together to shape AgentX Bharat.</p>
+          </div>
           <div className="presenter-partners">
-            <article className="presenter-partner">
-              <div className="presenter-story">
-                <h3 className="presenter-name">{event.host} <span>· Presenter</span></h3>
-                <p>BacktoBase connects students and industry professionals through practical learning and hands-on experiences.</p>
+            <article className="presenter-partner presenter-partner-host">
+              <div className="presenter-card-top"><span>01</span><span>Presented by</span></div>
+              <div className="presenter-mark">
+                <Image className="backtobase-logo" src="/logos/backtobase-transparent.png" alt="" width={400} height={100} />
               </div>
-              <div className="presenter-mark"><Image className="backtobase-logo" src="/logos/backtobase-transparent.png" alt="" width={400} height={100} /></div>
+              <div className="presenter-story">
+                <h3 className="presenter-name">{event.host}</h3>
+                <p>Connects students and industry professionals through practical learning and hands-on experiences.</p>
+              </div>
             </article>
             <span className="presenter-x" aria-hidden="true">X</span>
-            <article className="presenter-partner">
+            <article className="presenter-partner presenter-partner-cohost">
+              <div className="presenter-card-top"><span>02</span><span>{event.coHostStatus}</span></div>
+              <div className="presenter-mark">
+                <Image className="cohost-logo" src="/logos/code-viveks-clean.png" alt="" width={200} height={200} />
+              </div>
               <div className="presenter-story">
-                <h3 className="presenter-name">{event.coHost} <span>· {event.coHostStatus}</span></h3>
+                <h3 className="presenter-name">{event.coHost}</h3>
                 <p>SVIT’s student-led coding community runs workshops, hackathons, and hands-on projects.</p>
               </div>
-              <div className="presenter-mark"><Image className="cohost-logo" src="/logos/code-viveks-clean.png" alt="" width={200} height={200} /></div>
             </article>
           </div>
-          <p className="presenter-note">Speaker, mentor, and partner lineup details will be shared once confirmed.</p>
         </section>
-
-        <section className="registration section-wrap" id="registration"><div className="registration-inner"><p className="eyebrow">Registration</p><h2>Have a problem<br />worth <em>solving?</em></h2><p>{registrationOpen ? "Registration is open. Use the official form to sign up for the buildathon." : "Registration isn’t open yet. The official sign-up link will be posted here when it is."}</p>{registrationOpen ? <a className="button button-paper" href={event.registrationUrl}>Register for the buildathon<Arrow diagonal /></a> : null}<span className="registration-note">{event.date} <b>·</b> {event.city}</span><div className="registration-mark" aria-hidden="true">AX</div></div></section>
 
         <TextRevealFaqs registrationOpen={registrationOpen} />
 
