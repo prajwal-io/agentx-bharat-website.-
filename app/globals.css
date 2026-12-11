@@ -1147,3 +1147,79 @@
   72% { opacity: 1; clip-path: inset(0); transform: scale(1.015); }
   to { opacity: 1; clip-path: inset(0); transform: scale(1); }
 }
+
+/* Keep the homepage partner and contact areas open, with soft ambient color. */
+.home-page .presenter-partner {
+  border: 0;
+  background: radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, .46), transparent 70%), linear-gradient(135deg, rgba(23, 58, 112, .018), transparent 55%, rgba(201, 154, 70, .045));
+  box-shadow: none;
+}
+.home-page .presenter-card-top {
+  padding-inline: 8px;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(90deg, rgba(23,58,112,.14), rgba(201,154,70,.38), transparent) left bottom / 100% 1px no-repeat;
+}
+.home-page .presenter-mark {
+  margin: 8px 0 0;
+  background: radial-gradient(ellipse at 50% 48%, rgba(201,154,70,.085), rgba(255,255,255,.22) 38%, transparent 73%);
+}
+.home-page .presenter-mark::before,
+.home-page .presenter-mark::after { display: none; }
+.home-page .presenter-mark .cohost-logo { width: clamp(148px, 15vw, 176px); }
+.home-page .presenter-story {
+  min-height: 136px;
+  margin-top: 0;
+  padding: 18px 8px 12px;
+  border-top: 0;
+  background: transparent;
+}
+.home-page .sponsor-call {
+  border: 0;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,154,70,.1), transparent 68%), radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.46), transparent 76%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.home-page .credit-sponsor {
+  position: relative;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse, rgba(201,154,70,.085), transparent 73%);
+  box-shadow: none;
+}
+.home-page .credit-sponsor img { filter: drop-shadow(0 3px 8px rgba(23,58,112,.08)); }
+.home-page .contact-card {
+  border: 0;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.64), transparent 70%), radial-gradient(ellipse at 85% 100%, rgba(201,154,70,.075), transparent 64%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.home-page .contact-card::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(150px, 45%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,154,70,.58), rgba(23,58,112,.24), transparent);
+  content: "";
+  transform: translateX(-50%);
+}
+.home-page .contact-card:hover {
+  border-color: transparent;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.76), transparent 72%), radial-gradient(ellipse at 85% 100%, rgba(201,154,70,.1), transparent 64%);
+  box-shadow: none;
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .home-page .presenter-partner:hover { border-color: transparent; box-shadow: none; }
+  .home-page .presenter-story:hover { background: transparent; }
+}
+@media (max-width: 767px) {
+  .home-page .presenter-partner { grid-template-rows: 38px 160px auto; }
+  .home-page .presenter-mark .cohost-logo { width: clamp(112px, 32vw, 144px); }
+  .home-page .presenter-story { min-height: 0; }
+}

@@ -704,3 +704,24 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
   .about-page .purpose-pillar{grid-template-columns:2ch 1fr;align-items:baseline;gap:10px}
 }
 .about-page{--serif:Georgia,serif}
+
+/* Let the original audience and benefit artwork sit directly on the page. */
+.about-page .profile-icon-wrap {
+  background: transparent;
+  border: 0;
+}
+.about-page .profile-icon-wrap img {
+  width: 88px;
+  height: 88px;
+}
+.about-page .expect-highlight-icon {
+  border: 0;
+  background: radial-gradient(ellipse, rgba(201,154,70,.09), transparent 72%);
+}
+.about-page .expect-highlight-icon img {
+  width: 84px;
+  height: 84px;
+}
+@media(hover:hover) and (pointer:fine){
+  .about-page .profile-card:hover .profile-icon-wrap { background: transparent; border-color: transparent; }
+}
