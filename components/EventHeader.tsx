@@ -74,7 +74,7 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.8-2 2.2-3 4.5-3s3.7 1 4.5 3M8 6h.01"/></svg>
           <span>Social Media Challenge</span>
         </a>
-        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : event.registrationUpdatesUrl} target={registrationOpen ? undefined : "_blank"} rel={registrationOpen ? undefined : "noopener noreferrer"} onClick={closeMenuAfterNavigation}>{registrationOpen ? "Register" : "Get updates"}<Arrow /></a>
+        <a className="nav-cta" href={registrationOpen ? event.registrationUrl : "https://chat.whatsapp.com/J8kUKgk11BC6Mck0ss8sgO?s=cl&p=a&iam=2"} target={registrationOpen ? undefined : "_blank"} rel={registrationOpen ? undefined : "noopener noreferrer"} onClick={closeMenuAfterNavigation}>{registrationOpen ? "Register" : "Get updates"}<Arrow /></a>
       </nav>
     </header>
   );
