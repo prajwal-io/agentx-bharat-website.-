@@ -646,6 +646,12 @@ html.reveal-ready .about-page [data-reveal]:not([data-revealed="true"]) .expect-
 }
 
 @media(prefers-reduced-motion:reduce){
+  .about-page .about-hero-visual,
+  .about-page .about-hero-copy{
+    animation:none!important;
+    opacity:1;
+    transform:none;
+  }
   .about-page :is(.about-hero-art,.purpose-img,.stage-card,.profile-card,.expect-highlight-card,.takeaway-row),
   .about-page :is(.about-back-link,.about-inline-link,.about-cta-primary,.button-gold-outline):hover .arrow{transform:none!important}
 }
