@@ -1199,8 +1199,8 @@
 /* Participant card builder: centered studio layout and direct, quiet controls */
 .social-challenge-heading{display:flex;flex-direction:column;align-items:center;gap:0;max-width:850px;margin:0 auto clamp(34px,5vw,58px);text-align:center}
 .social-challenge-kicker{width:100%;justify-content:center;gap:18px;margin-bottom:20px}
-.social-challenge-heading h1{margin:0;font-size:clamp(50px,6.4vw,78px);line-height:.96;letter-spacing:-.065em}
-.social-challenge-intro{max-width:none;margin:16px 0 0;padding:0;border:0;font-size:16px}
+.social-challenge-heading h1{align-self:center;margin:0;font-size:clamp(50px,6.4vw,78px);line-height:.96;letter-spacing:-.065em}
+.social-challenge-intro{align-self:center;max-width:none;margin:16px 0 0;padding:0;border:0;font-size:16px}
 .social-challenge-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,5vw,66px);max-width:1180px;margin-inline:auto}
 .social-challenge-form{width:100%;max-width:520px;margin-inline:auto}
 .social-challenge-copy{max-width:unset;margin-bottom:22px}
