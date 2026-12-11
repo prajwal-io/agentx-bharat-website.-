@@ -10,6 +10,8 @@ const fields = [
   ["year", "Enter your year or profession", "Year or profession"],
 ] as const;
 
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+
 type Field = (typeof fields)[number][0];
 
 export default function SocialChallengeCardBuilder() {
@@ -35,6 +37,14 @@ export default function SocialChallengeCardBuilder() {
     if (!file) return;
     if (!new Set(["image/jpeg", "image/png"]).has(file.type)) {
       setMessage("Choose a JPEG or PNG image.");
+      return;
+    }
+    if (file.size === 0) {
+      setMessage("This image is empty. Choose another photo.");
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setMessage("Choose a JPEG or PNG image up to 10 MB.");
       return;
     }
     const reader = new FileReader();
@@ -127,7 +137,7 @@ export default function SocialChallengeCardBuilder() {
         setMessage("Direct sharing is not available here. Download the PNG, then attach it to your post.");
         return;
       }
-      await navigator.share({ files: [file], title: "AgentX Bharat participant card", text: "#AgentX Bharat 2026 #AgentX Bharat Buildathon #BacktoBase #CodeVivek" });
+      await navigator.share({ files: [file], title: "AgentX Bharat participant card", text: "#AgentXBharat2027 #AgentXBharatBuildathon #BacktoBase #CodeVivek" });
       setMessage("Your participant card has been shared.");
     } catch (error) {
       setMessage(error instanceof Error && error.name === "AbortError" ? "Sharing cancelled." : "The card could not be shared. Download the PNG to share it manually.");
@@ -139,12 +149,12 @@ export default function SocialChallengeCardBuilder() {
       <div className="social-challenge-heading">
         <p className="social-challenge-kicker"><span>AGENTX BHARAT</span><span>PARTICIPANT TOOL</span></p>
         <h1>Social Media<br /><em>Challenge</em></h1>
-        <p className="social-challenge-intro">Create your own participant participation card</p>
+        <p className="social-challenge-intro">Create your own participant card</p>
       </div>
 
       <div className="social-challenge-grid">
         <div className="social-challenge-form social-reveal social-reveal-form">
-          <p className="social-challenge-copy">We will overlay everything onto the official AgentX Bharat Buildathon poster, and you can download and share it with the call: #AgentX Bharat 2026.</p>
+          <p className="social-challenge-copy">We will overlay everything onto the official AgentX Bharat Buildathon poster, and you can download and share it with the call: #AgentXBharat2027.</p>
 
           <div className="social-form-progress" role="progressbar" aria-valuemin={0} aria-valuemax={fields.length} aria-valuenow={completedFields} aria-label="Participant details completed">
             <span>YOUR DETAILS</span>
@@ -192,7 +202,7 @@ export default function SocialChallengeCardBuilder() {
               <li><strong>CodeVivek Instagram</strong><span>ID not provided</span></li>
               <li><strong>CodeVivek LinkedIn</strong><span>ID not provided</span></li>
             </ul>
-            <p>Make sure to include <span className="social-hashtags">#AgentX Bharat Buildathon</span>, <span className="social-hashtags">#BacktoBase</span>, and <span className="social-hashtags">#CodeVivek</span> in the post.</p>
+            <p>Make sure to include <span className="social-hashtags">#AgentXBharatBuildathon</span>, <span className="social-hashtags">#BacktoBase</span>, and <span className="social-hashtags">#CodeVivek</span> in the post.</p>
           </div>
         </div>
 
