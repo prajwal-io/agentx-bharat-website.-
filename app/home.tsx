@@ -135,8 +135,7 @@ export default function Home({ variation }: HomeProps) {
             <h2 id="credit-sponsors-title">Credit <em>sponsors.</em></h2>
             <p>We’re grateful for the support that helps make AgentX Bharat possible.</p>
           </div>
-          <div className="credit-sponsor" aria-label="Credit sponsor: n8n">
-            <span>Credit sponsor</span>
+          <div className="credit-sponsor" aria-label="n8n credit sponsor">
             <Image src="/logos/n8n-logo.png" alt="n8n logo" width={237} height={60} sizes="142px" />
           </div>
         </section>
