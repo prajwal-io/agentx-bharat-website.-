@@ -77,6 +77,12 @@ function makePdf(canvas: HTMLCanvasElement) {
   return new Blob(chunks as BlobPart[], { type: "application/pdf" });
 }
 
+// Coordinates in the original 1254px artwork. Follow the tape and lettering.
+const frame = { centerX: 263, centerY: 360, width: 276, height: 289, angle: -9.6 };
+const edge = [[0,0],[28,0],[28,3],[47,0],[100,0],[100,100],[53,100],[53,96],[49,94],[26,93],[26,90],[23,87],[18,86],[0,86]];
+const mask = "polygon(" + edge.map(([x,y]) => x + "% " + y + "%").join(",") + ")";
+const percent = (value: number) => (value / 1254 * 100) + "%";
+
 export default function SocialChallengeCardBuilder() {
   const [values, setValues] = useState<Record<Field, string>>({ name: "", college: "", team: "", year: "" });
   const [photo, setPhoto] = useState("");
@@ -131,39 +137,12 @@ export default function SocialChallengeCardBuilder() {
     reader.readAsDataURL(file);
   }
 
-  async function makeCard() {
-    const poster = posterRef.current;
-    if (!poster) throw new Error("The poster is not available yet.");
-    await poster.decode();
-
-    const canvas = document.createElement("canvas");
-    canvas.width = poster.naturalWidth;
-    canvas.height = poster.naturalHeight;
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Your browser could not prepare the card.");
-    context.drawImage(poster, 0, 0);
-
-    if (photo) {
-      const uploaded = new window.Image();
-      uploaded.src = photo;
-      await uploaded.decode();
-      const x = canvas.width * 0.095;
-      const y = canvas.height * 0.19;
-      const width = canvas.width * 0.235;
-      const height = canvas.height * 0.225;
-      const scale = Math.max(width / uploaded.naturalWidth, height / uploaded.naturalHeight) * zoom / 100;
-      const drawnWidth = uploaded.naturalWidth * scale;
-      const drawnHeight = uploaded.naturalHeight * scale;
-      context.save();
-      context.translate(x + width / 2, y + height / 2);
-      context.rotate(-0.17);
-      context.beginPath();
-      context.rect(-width / 2, -height / 2, width, height);
-      context.clip();
-      context.drawImage(uploaded, -drawnWidth / 2, (height - drawnHeight) * cropY / 100 - height / 2, drawnWidth, drawnHeight);
-      context.restore();
-    }
-
+  const textLayer = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = textLayer.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    context.clearRect(0, 0, canvas.width, canvas.height);
     fields.forEach(([field], index) => {
       const value = values[field].trim();
       if (!value) return;
@@ -187,6 +166,43 @@ export default function SocialChallengeCardBuilder() {
       context.fillText(value, textX, textY, maxWidth);
       context.shadowBlur = 0;
     });
+  }, [values, textStyles]);
+
+  async function makeCard() {
+    const poster = posterRef.current;
+    if (!poster) throw new Error("The poster is not available yet.");
+    await poster.decode();
+
+    const canvas = document.createElement("canvas");
+    canvas.width = poster.naturalWidth;
+    canvas.height = poster.naturalHeight;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Your browser could not prepare the card.");
+    context.drawImage(poster, 0, 0);
+
+    if (photo) {
+      const uploaded = new window.Image();
+      uploaded.src = photo;
+      await uploaded.decode();
+      const ratio = canvas.width / 1254;
+      const width = frame.width * ratio;
+      const height = frame.height * ratio;
+      const scale = Math.max(width / uploaded.naturalWidth, height / uploaded.naturalHeight) * zoom / 100;
+      const drawnWidth = uploaded.naturalWidth * scale;
+      const drawnHeight = uploaded.naturalHeight * scale;
+      context.save();
+      context.translate(frame.centerX * ratio, frame.centerY * ratio);
+      context.rotate(frame.angle * Math.PI / 180);
+      context.beginPath();
+      edge.forEach(([x,y]) => context.lineTo((x / 100 - .5) * width, (y / 100 - .5) * height));
+      context.clip();
+      context.fillStyle = "#eee6d8";
+      context.fillRect(-width / 2, -height / 2, width, height);
+      context.drawImage(uploaded, -drawnWidth / 2, (height - drawnHeight) * cropY / 100 - height / 2, drawnWidth, drawnHeight);
+      context.restore();
+    }
+
+    if (textLayer.current) context.drawImage(textLayer.current, 0, 0, canvas.width, canvas.height);
     return canvas;
   }
 
@@ -333,13 +349,13 @@ export default function SocialChallengeCardBuilder() {
           <div className="social-proof-board">
             <div className="social-card-heading"><span className="social-live-label"><i aria-hidden="true" />LIVE PREVIEW</span><span>01 — PARTICIPANT CARD</span></div>
             <div className="social-card-preview">
-              <Image ref={posterRef} src="/social-media-challenge-poster.png" alt="Official AgentX Bharat Buildathon participant poster preview" fill priority sizes="(max-width: 767px) 100vw, 54vw" />
-              {photo && <div className="social-card-photo"><Image src={photo} alt="Your uploaded photo on the participant card" fill unoptimized sizes="28vw" style={{ objectFit: "cover", objectPosition: `center ${cropY}%`, transform: `scale(${zoom / 100})` }} /></div>}
-              {fields.map(([field], index) => {
-                const position = fieldPositions[index];
-                const style = textStyles[field];
-                return values[field].trim() && <span key={field} className={`social-card-value social-card-value-${index + 1}`} style={{ left: `${position.left + style.x}%`, top: `${position.top + style.y}%`, width: `${position.width}%`, textAlign: style.align, color: style.color, fontFamily: `"${style.font}", sans-serif`, fontSize: `clamp(8px, ${1.9 * style.size / 100}cqw, 17px)`, fontWeight: style.weight }}>{values[field].trim()}</span>;
-              })}
+              <Image ref={posterRef} src="/social-media-challenge-poster.png" alt="Official AgentX Bharat Buildathon participant poster preview" fill priority unoptimized sizes="(max-width: 767px) 100vw, 54vw" />
+              {photo && <div className="social-card-photo" style={{
+                left: percent(frame.centerX - frame.width / 2), top: percent(frame.centerY - frame.height / 2),
+                width: percent(frame.width), height: percent(frame.height),
+                transform: "rotate(" + frame.angle + "deg)", clipPath: mask,
+              }}><Image src={photo} alt="Your uploaded photo on the participant card" fill unoptimized sizes="28vw" style={{ objectFit: "cover", objectPosition: `center ${cropY}%`, transformOrigin: `center ${cropY}%`, transform: `scale(${zoom / 100})` }} /></div>}
+              <canvas ref={textLayer} className="poster-text" width={1254} height={1254} aria-hidden="true" />
               <div className="social-register-marks" aria-hidden="true"><i /><i /><i /><i /></div>
             </div>
             <div className="social-card-caption-row">

@@ -1,0 +1,118 @@
+/* Hallmark · Field notes — typography, illustration details and interaction states */
+:root {
+  --caption-ink: #605b50;
+  --ochre: #805a1c;
+  --rule: rgba(23,58,112,.19);
+}
+.site main :is(h1,h2,h3) { text-wrap:balance; overflow-wrap:break-word }
+.site main p { text-wrap:pretty }
+.site main :is(section,article)[id] { scroll-margin-top:88px }
+.site :is(a,button,input,select):focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+  box-shadow:0 0 0 4px var(--paper);
+}
+.site .site-nav.is-open { max-height:calc(100dvh - 90px); overflow-y:auto }
+.site-field-notes .hero-copy { align-self:center; padding-block:0 }
+.site-field-notes .hero-copy h1 {
+  font-size:clamp(46px,6.65vw,102px);
+  line-height:1.02; letter-spacing:-.063em; margin:20px 0 28px;
+}
+.ink-word { position:relative; display:inline-block; color:var(--blue) }
+.ink-swipe {
+  position:absolute; width:101%; left:0; bottom:-.105em;
+  fill:none; stroke:var(--gold); stroke-linecap:round; stroke-width:3;
+  pointer-events:none;
+}
+.ink-swipe path + path { stroke-width:1.3 }
+.home-page .hero-title-line:last-child { padding-bottom:.14em; margin-bottom:-.14em }
+.site-field-notes .hero-lede { line-height:1.3; max-width:34ch; font-size:clamp(21px,2vw,29px) }
+.site-field-notes .hero-notification { border-inline-start:3px solid var(--gold); max-width:45% }
+.site .section-kicker { color:var(--caption-ink); border-color:var(--rule); line-height:1.5 }
+.site .section-kicker > span:first-child { display:inline-flex; align-items:center; gap:12px }
+.site .section-kicker > span:first-child::before {
+  content:""; flex:none; width:26px; height:3px; background:var(--gold);
+  clip-path:polygon(0 38%,76% 0,100% 50%,15% 100%);
+}
+.site main .section-kicker { font-size:clamp(11px,.9vw,13px); letter-spacing:normal }
+.home-page .track-main > p { max-width:65ch; line-height:1.65 }
+.home-page .track-number { color:var(--ochre); font-variant-numeric:tabular-nums }
+.home-page .track-main .track-example { border-inline-start:2px solid var(--gold); padding-inline-start:16px }
+.home-page .track-row:target { background:transparent; border-top-color:var(--gold) }
+.home-page :is(.presenter-story,.contact-card,.schedule-card) p { line-height:1.55 }
+.site .contact-card a, .site .site-footer nav a { display:inline-flex; align-items:center; min-height:44px }
+.site .about-section-lead p,.site .about-hero-supporting { max-width:54ch }
+.site .about-back-link { min-height:40px; color:var(--blue) }
+.social-challenge-page .social-card-heading,.social-challenge-page .social-card-caption,
+.social-challenge-page .social-handles span { font-size:11px; color:var(--caption-ink) }
+.social-challenge-page .social-text-editor :is(button,select),.social-challenge-page .social-handle-button {
+  min-height:42px; font-size:13px;
+}
+.social-challenge-page .social-text-editor input[type=range] { min-height:30px; cursor:pointer }
+.social-challenge-page .social-field input { font-size:16px }
+.social-challenge-page .social-handles { display:flex; flex-wrap:wrap }
+@media (min-width:901px) {
+  .home-page .site-header { height:132px; min-height:132px }
+  .home-page .site-header .brand-logo { width:124px; height:auto }
+  .home-page .hero-visual { align-self:center; margin:0 }
+  .home-page .hero-trackband { margin-top:clamp(28px,3vw,48px) }
+}
+@media (max-width:767px) {
+  .site-field-notes .hero-copy h1 { font-size:clamp(41px,12.7vw,72px); margin:16px 0 24px }
+  .site-field-notes .hero-lede { font-size:clamp(19px,5vw,23px) }
+  .home-page .hero-next { gap:12px 16px }
+  .site-field-notes .hero-notification { inset:auto 10px 10px auto; max-width:72%; padding:8px 12px }
+  .home-page .track-row { grid-template-columns: minmax(0,1fr) 64px; gap:12px }
+  .home-page .track-number { grid-area:1/1; align-self:center }
+  .home-page .track-illustration { grid-area:1/2 }
+  .home-page .track-main { grid-area:2/1/3/-1 }
+  .site .section-kicker { gap:12px; flex-wrap:wrap }
+  .site .about-hero h1 { line-height:1.04 }
+  .social-challenge-page .social-card-heading { font-size:9px; letter-spacing:normal }
+  .social-challenge-page .social-text-editor button { min-width:42px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-intro-active .ink-swipe path { stroke-dasharray:1; animation:ink-trace .65s 1.08s var(--ease-out) backwards }
+  @keyframes ink-trace { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  .site .hero-track::after { content:"↗"; margin-left:auto; color:var(--blue); transition:translate .24s var(--ease-out) }
+  .site .hero-track:is(:hover,:focus-visible)::after { translate:3px -3px }
+  @supports (animation-timeline:view()) {
+    .site main section h2,.site .section-kicker > span:first-child::before {
+      animation:ink-arrive linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 18%;
+    }
+    @keyframes ink-arrive { from { translate:0 12px; opacity:.65 } to { translate:0 0; opacity:1 } }
+  }
+}
+
+.site.social-challenge-page { overflow:clip }
+.social-challenge-page .poster-text {
+  position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none;
+}
+@media (min-width:901px) {
+  .social-challenge-page .social-card-column {
+    position:sticky; top:84px; max-width:clamp(400px,calc(100dvh - 164px),680px);
+  }
+  .site.about-page .site-header { height:132px; min-height:132px }
+  .site.about-page .site-header .brand-logo { width:124px; height:auto }
+  .site.about-page .about-hero h1 { font-size:clamp(36px,4.25vw,64px); line-height:1.04 }
+}
+.site .social-challenge-heading h1 em { color:var(--blue) }
+.site .social-challenge-heading h1 { line-height:1.04 }
+.site .track-row .track-number { font:600 14px/1.4 var(--mono) }
+.site .section-kicker + :is(.tracks-heading,.event-glimpse,.expect-grid) { margin-top:clamp(24px,3vw,40px) }
+@media (max-width:767px) {
+  .site.about-page .about-hero h1 { font-size:clamp(28px,9vw,54px) }
+  .site .social-card-column { top:auto }
+}
+
+.site .hero-track:active { color:var(--ochre) }
+.site .social-field input, .site .social-text-editor, .site .social-photo-tools {
+  scroll-margin-block:96px 32px;
+}
+@media (prefers-reduced-motion:reduce) {
+  .site main :is(.profile-card,.expect-highlight-card,.track-row,.track-illustration) {
+    animation:none!important; transition:none!important; opacity:1!important; transform:none!important;
+  }
+}

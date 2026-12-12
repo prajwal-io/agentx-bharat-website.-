@@ -3,6 +3,7 @@ import { Agentation } from "agentation";
 import Script from "next/script";
 import { event } from "@/lib/event";
 import "./globals.css";
+import "./finish.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       window.addEventListener("pagehide", finish, options);
       window.addEventListener("hashchange", finish, options);
       document.addEventListener("pointerdown", finish, options);
+      window.addEventListener("wheel", finish, { ...options, passive: true });
       window.addEventListener("keydown", (event) => {
         if (event.key === "Escape" || event.key === "Tab") finish();
       }, options);

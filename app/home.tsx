@@ -52,7 +52,11 @@ export default function Home({ variation }: HomeProps) {
             <p className="hero-kicker">AGENTX BHARAT · AI BUILDATHON</p>
             <h1>
               <span className="hero-title-line"><span>Build for the</span></span>{" "}
-              <span className="hero-title-line"><span>real world<span className="hero-period">.</span></span></span>
+              <span className="hero-title-line"><span>real <span className="ink-word">world<span className="hero-period">.</span>
+                  <svg aria-hidden="true" viewBox="0 0 250 19" className="ink-swipe">
+                    <path pathLength="1" d="M3 14Q95 -2 246 8Q138 4 42 16" />
+                    <path pathLength="1" d="M74 16Q157 7 220 12" />
+                  </svg></span></span></span>
             </h1>
             <p className="hero-lede">Build AI agents for real Indian businesses at a one-day buildathon in Hyderabad.</p>
             <div className="event-facts"><span><CalendarIcon />{event.date}</span><span><PinIcon />{event.city}</span></div>
@@ -173,7 +177,7 @@ export default function Home({ variation }: HomeProps) {
             <article className="presenter-partner presenter-partner-host">
               <div className="presenter-card-top"><span>01</span><span>Presented by</span></div>
               <div className="presenter-mark">
-                <Image className="backtobase-logo" src="/logos/backtobase-transparent.png" alt="" width={400} height={100} />
+                <Image className="backtobase-logo" src="/logos/backtobase-transparent.png" alt="" width={1600} height={533} sizes="300px" />
               </div>
               <div className="presenter-story">
                 <h3 className="presenter-name">{event.host}</h3>

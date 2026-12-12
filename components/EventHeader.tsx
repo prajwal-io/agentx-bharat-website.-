@@ -23,19 +23,29 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
   function closeMenuAfterNavigation() {
     if (!menuOpen) return;
     setMenuOpen(false);
-    requestAnimationFrame(() => menuRef.current?.focus());
+    requestAnimationFrame(() => menuRef.current?.focus({ preventScroll: true }));
   }
 
   useEffect(() => {
     if (!isHome || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id); });
-    }, { rootMargin: "-24% 0px -64% 0px" });
-    navigation.forEach(([, id]) => {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
-    return () => observer.disconnect();
+    const sections = navigation.map(([, id]) => document.getElementById(id));
+    let observer: IntersectionObserver;
+    function observeSections() {
+      observer?.disconnect();
+      const height = window.innerHeight;
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      }, { rootMargin: `-${Math.floor(height * .24)}px 0px -${Math.floor(height * .64)}px 0px` });
+      sections.forEach(section => { if (section) observer.observe(section); });
+    }
+    observeSections();
+    window.addEventListener("resize", observeSections);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observeSections);
+    };
   }, [isHome]);
 
   useEffect(() => {
@@ -45,17 +55,19 @@ export default function EventHeader({ registrationOpen }: { registrationOpen: bo
       setMenuOpen(false);
       menuRef.current?.focus();
     }
-    function closeOnOutsidePress(event: PointerEvent) {
+    function closeWhenOutside(event: Event) {
       if (!(event.target instanceof Node)) return;
       if (!menuRef.current?.contains(event.target) && !navRef.current?.contains(event.target)) {
         setMenuOpen(false);
       }
     }
     document.addEventListener("keydown", closeOnEscape);
-    document.addEventListener("pointerdown", closeOnOutsidePress);
+    document.addEventListener("focusin", closeWhenOutside);
+    document.addEventListener("pointerdown", closeWhenOutside);
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
-      document.removeEventListener("pointerdown", closeOnOutsidePress);
+      document.removeEventListener("focusin", closeWhenOutside);
+      document.removeEventListener("pointerdown", closeWhenOutside);
     };
   }, [menuOpen]);
 

@@ -638,14 +638,12 @@
 .social-card-heading{padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:9px}
 .social-card-preview{position:relative;overflow:hidden;width:100%;aspect-ratio:1;background:#eee6d8;box-shadow:0 18px 42px rgba(34,38,48,.13);isolation:isolate}
 .social-card-preview>img{object-fit:cover}
-.social-card-photo{position:absolute;left:9.5%;top:19%;width:23.5%;height:22.5%;overflow:hidden;transform:rotate(-9.7deg);transform-origin:center;z-index:1}
+.social-card-photo{position:absolute;background:#eee6d8;overflow:hidden;transform-origin:center;z-index:1}
 .social-card-photo img{object-fit:cover;transition:transform 120ms ease-out}
-.social-card-value{position:absolute;z-index:2;left:73.5%;width:21.5%;height:3.8%;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#112342;font-size:clamp(8px,1.55vw,17px);font-weight:750;text-shadow:0 0 3px rgba(255,249,238,.95),0 0 6px rgba(255,249,238,.8)}
-.social-card-value-1{top:31.7%}.social-card-value-2{top:36.6%}.social-card-value-3{top:41.55%}.social-card-value-4{top:46.45%}
 .social-card-caption{margin:12px 0 0;color:var(--muted);font:10px var(--mono);letter-spacing:.04em}
 @media(hover:hover){.social-actions .button:hover{background:#102e5e}.social-share-button:hover{background:var(--blue);color:var(--paper)}}
 @media(max-width:900px){.social-challenge-main{padding-top:32px}.social-challenge-grid{grid-template-columns:1fr;gap:34px}.social-card-column{position:relative;top:auto;grid-row:1;max-width:680px;margin-inline:auto}.social-challenge-form{max-width:680px;margin-inline:auto}}
-@media(max-width:767px){.social-challenge-main{padding-top:22px}.social-challenge{padding-bottom:75px}.social-challenge-heading{margin-bottom:32px}.social-challenge-kicker,.social-card-heading{font-size:9px}.social-challenge-heading h1{font-size:clamp(49px,13vw,68px);margin:18px 0 12px}.social-challenge-intro{max-width:340px;margin:auto;font-size:15px}.social-challenge-grid{gap:30px}.social-card-column{width:100%}.social-card-value{font-size:2.6vw}.social-challenge-copy{font-size:13px}.social-fields{gap:14px}.social-field input{min-height:47px}.social-handles{gap:6px}.social-handles li{padding:8px}.social-sharing-guide h2{font-size:19px}.social-actions{align-items:stretch}.social-actions .button,.social-share-button{min-height:46px}}
+@media(max-width:767px){.social-challenge-main{padding-top:22px}.social-challenge{padding-bottom:75px}.social-challenge-heading{margin-bottom:32px}.social-challenge-kicker,.social-card-heading{font-size:9px}.social-challenge-heading h1{font-size:clamp(49px,13vw,68px);margin:18px 0 12px}.social-challenge-intro{max-width:340px;margin:auto;font-size:15px}.social-challenge-grid{gap:30px}.social-card-column{width:100%}.social-challenge-copy{font-size:13px}.social-fields{gap:14px}.social-field input{min-height:47px}.social-handles{gap:6px}.social-handles li{padding:8px}.social-sharing-guide h2{font-size:19px}.social-actions{align-items:stretch}.social-actions .button,.social-share-button{min-height:46px}}
 @media(max-width:390px){.social-handles{grid-template-columns:1fr}.social-actions .button{flex:1}.social-share-button{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.social-challenge-page :is(.social-field input,.social-actions .button,.social-share-button,.social-card-photo img){transition-duration:.01ms}}
 
@@ -686,11 +684,6 @@
 .social-card-heading{padding:11px 0;color:#625d52}
 .social-card-preview{container-type:inline-size;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px;box-shadow:0 2px 5px rgba(34,38,48,.06),0 18px 42px rgba(34,38,48,.14)}
 .social-card-preview>img{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
-.social-card-value{font-size:clamp(8px,1.9cqw,17px)}
-.social-card-value-1{left:59%;width:35.5%}
-.social-card-value-2{left:62%;width:32.5%}
-.social-card-value-3{left:65%;width:29.5%}
-.social-card-value-4{left:69%;width:25.5%}
 .social-card-photo img{transition:none}
 .social-card-caption{margin-top:13px;letter-spacing:.035em}
 .social-reveal{animation:social-studio-enter 300ms var(--ease-out) both}
@@ -711,7 +704,6 @@
 .social-live-label{display:inline-flex;align-items:center;gap:8px}
 .social-live-label i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,154,70,.16)}
 .social-card-preview{box-shadow:0 2px 5px rgba(34,38,48,.08),0 8px 17px rgba(34,38,48,.1)}
-.social-card-value{z-index:2}
 .social-register-marks{position:absolute;z-index:4;inset:7px;pointer-events:none}
 .social-register-marks i{position:absolute;width:13px;height:13px;border-color:var(--gold);border-style:solid}
 .social-register-marks i:nth-child(1){top:0;left:0;border-width:1px 0 0 1px}
@@ -1226,7 +1218,6 @@
 .social-export-control select{min-height:44px}
 .social-card-column{width:100%;max-width:680px;margin-inline:auto}
 .social-card-preview{container-type:inline-size;box-shadow:0 2px 5px rgba(34,38,48,.08),0 10px 25px rgba(34,38,48,.11)}
-.social-card-value{z-index:2;display:block;overflow:hidden;white-space:nowrap;line-height:1.1;text-overflow:clip;text-shadow:0 1px 3px rgba(255,249,238,.92)}
 .social-card-caption-row{justify-content:center;text-align:center}
 .social-card-spec{display:none}
 .social-sharing-guide{max-width:970px;margin:clamp(42px,6vw,70px) auto 0;padding:25px 0 0;border-top:1px solid var(--line);text-align:center}
