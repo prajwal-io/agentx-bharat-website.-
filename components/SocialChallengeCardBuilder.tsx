@@ -375,36 +375,45 @@ export default function SocialChallengeCardBuilder() {
         </ol>
         <p>When you post this on your social media, don&apos;t forget to tag us.</p>
         <ul className="social-handles">
-          <li><strong>BacktoBase Instagram</strong><span>ID not provided</span></li>
-          <li><strong>BacktoBase LinkedIn</strong><span>ID not provided</span></li>
-          <li>
-            <a
-              className="social-handle-button"
-              href="https://www.instagram.com/code_viveks?dmpr=MTR0dWNtbHFzbWVoMg=="
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
-              </svg>
-              CodeVivek Instagram
-            </a>
+          <li className="social-handle-group">
+            <h3>BacktoBase</h3>
+            <div className="social-handle-stack">
+              <a className="social-handle-button" href="https://www.instagram.com/backtobase_xyz" target="_blank" rel="noopener noreferrer" aria-label="BacktoBase on Instagram">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                Instagram
+              </a>
+              <a className="social-handle-button" href="https://www.linkedin.com/company/backtobasee/" target="_blank" rel="noopener noreferrer" aria-label="BacktoBase on LinkedIn">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3.5" />
+                  <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
           </li>
-          <li>
-            <a
-              className="social-handle-button"
-              href="https://www.linkedin.com/in/code-viveks-6b0111390/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BMpljhYupTty5629fFfBpkg%3D%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="18" height="18" rx="3.5" />
-                <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5" />
-              </svg>
-              CodeVivek LinkedIn
-            </a>
+          <li className="social-handle-group">
+            <h3>Code Viveks</h3>
+            <div className="social-handle-stack">
+              <a className="social-handle-button" href="https://www.instagram.com/code_viveks?dmpr=MTR0dWNtbHFzbWVoMg==" target="_blank" rel="noopener noreferrer" aria-label="Code Viveks on Instagram">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                Instagram
+              </a>
+              <a className="social-handle-button" href="https://www.linkedin.com/in/code-viveks-6b0111390/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BMpljhYupTty5629fFfBpkg%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Code Viveks on LinkedIn">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3.5" />
+                  <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
           </li>
         </ul>
         <p>Make sure to include <span className="social-hashtags">#AgentXBharatBuildathon</span>, <span className="social-hashtags">#BacktoBase</span>, and <span className="social-hashtags">#CodeVivek</span> in the post.</p>
