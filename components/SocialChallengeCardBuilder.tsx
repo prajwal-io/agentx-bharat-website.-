@@ -250,7 +250,7 @@ export default function SocialChallengeCardBuilder() {
       </div>
 
       <div className="social-challenge-grid">
-        <div className="social-challenge-form social-reveal social-reveal-form">
+        <div id="participant-details" className="social-challenge-form social-reveal social-reveal-form">
           <p className="social-challenge-copy">We will overlay everything onto the official AgentX Bharat Buildathon poster, and you can download and share it with the call: #AgentXBharat2027.</p>
 
           <div className="social-form-progress" role="progressbar" aria-valuemin={0} aria-valuemax={fields.length} aria-valuenow={completedFields} aria-label="Participant details completed">
@@ -258,6 +258,7 @@ export default function SocialChallengeCardBuilder() {
             <span><output>{String(completedFields).padStart(2, "0")}</output> / {String(fields.length).padStart(2, "0")} COMPLETE</span>
             <div className="social-progress-track" aria-hidden="true"><span style={{ transform: `scaleX(${completedFields / fields.length})` }} /><i /><i /><i /></div>
           </div>
+          <a className="social-mobile-preview-link" href="#participant-card-preview">Preview your card <span aria-hidden="true">↓</span></a>
 
           <div className="social-fields">
             {fields.map(([field, label, placeholder], index) => (
@@ -345,7 +346,7 @@ export default function SocialChallengeCardBuilder() {
 
         </div>
 
-        <aside className="social-card-column social-reveal social-reveal-card" aria-label="Live participant card preview">
+        <aside id="participant-card-preview" className="social-card-column social-reveal social-reveal-card" aria-label="Live participant card preview">
           <div className="social-proof-board">
             <div className="social-card-heading"><span className="social-live-label"><i aria-hidden="true" />LIVE PREVIEW</span><span>01 — PARTICIPANT CARD</span></div>
             <div className="social-card-preview">
@@ -362,6 +363,7 @@ export default function SocialChallengeCardBuilder() {
               <p className="social-card-caption">Your details appear on the poster as you type.</p>
               <span className="social-card-spec">1:1 · {downloadFormat.toUpperCase()}</span>
             </div>
+            <a className="social-mobile-details-link" href="#participant-details"><span aria-hidden="true">↑</span> Back to your details</a>
           </div>
         </aside>
       </div>
