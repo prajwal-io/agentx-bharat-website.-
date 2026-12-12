@@ -1,17 +1,12 @@
-const eventDate = { day: "20", month: "February", year: "2027" } as const;
-
 export const event = {
   name: "AgentX Bharat Buildathon",
   host: "BacktoBase",
   coHost: "Code Viveks, SVIT",
   coHostStatus: "Co-host",
-  date: `${eventDate.day} ${eventDate.month} ${eventDate.year}`,
-  dateParts: eventDate,
   city: "Hyderabad, India",
   theme: "Build AI agents for real Indian businesses.",
   registrationUrl: "",
   registrationUpdatesUrl: "https://wa.me/918106347599?text=Hi%2C%20I%E2%80%99d%20like%20updates%20when%20registration%20opens%20for%20AgentX%20Bharat%20Buildathon.",
-  venue: "To be announced",
   tracks: [
     {
       id: "voice-agents",

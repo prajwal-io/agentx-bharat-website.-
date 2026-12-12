@@ -18,7 +18,7 @@ export default function TextRevealFaqs({ registrationOpen }: { registrationOpen:
       {
         id: "date",
         question: "When and where is AgentX Bharat?",
-        answer: `${event.date} in ${event.city}. The venue and schedule will be announced when confirmed.`,
+        answer: `The event will be in ${event.city}. The date, venue, and schedule will be announced once confirmed.`,
       },
       {
         id: "audience",

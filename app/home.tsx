@@ -13,10 +13,6 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <svg aria-hidden="true" className={`arrow${diagonal ? " arrow-diagonal" : ""}`} viewBox="0 0 24 24" fill="none"><path d={diagonal ? "M7 17 17 7M8 7h9v9" : "M4 12h16m-7-7 7 7-7 7"} /></svg>;
 }
 
-function CalendarIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="1.5" /><path d="M7.5 3v4M16.5 3v4M4 9.5h16" /></svg>;
-}
-
 function PinIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.2" /></svg>;
 }
@@ -59,7 +55,7 @@ export default function Home({ variation }: HomeProps) {
                   </svg></span></span></span>
             </h1>
             <p className="hero-lede">Build AI agents for real Indian businesses at a one-day buildathon in Hyderabad.</p>
-            <div className="event-facts"><span><CalendarIcon />{event.date}</span><span><PinIcon />{event.city}</span></div>
+            <div className="event-facts"><span><PinIcon />{event.city}</span></div>
             <div className="hero-next">
               <a className="button button-blue hero-register" href={registrationOpen ? event.registrationUrl : "#tracks"}>
                 {registrationOpen ? "Register for the buildathon" : "Explore the tracks"}<Arrow diagonal={registrationOpen} />
@@ -157,9 +153,8 @@ export default function Home({ variation }: HomeProps) {
           <div className="schedule-grid">
             <h2>One day.<br /><em>Many possibilities.</em></h2>
             <div className="schedule-card">
-              <p className="event-detail-date">{event.date} · {event.city}</p>
+              <p className="event-detail-location">{event.city}</p>
               <dl className="event-detail-list">
-                <div><dt>Venue</dt><dd>{event.venue}</dd></div>
                 <div><dt>Session times</dt><dd>To be announced</dd></div>
                 <div id="workshop"><dt>Pre-event workshop</dt><dd>Topic, timing, and sign-up to be announced</dd></div>
               </dl>
@@ -168,7 +163,7 @@ export default function Home({ variation }: HomeProps) {
         </section>
 
         <section className="people section-wrap" id="organizers" aria-labelledby="organizers-title">
-          <div className="section-kicker"><span>Meet the organizers</span><span>Hyderabad · {event.dateParts.year}</span></div>
+          <div className="section-kicker"><span>Meet the organizers</span><span>{event.city}</span></div>
           <div className="organizer-intro">
             <h2 id="organizers-title">Two communities.<br /><em>One buildathon.</em></h2>
             <p>BacktoBase and Code Viveks bring practical learning and student-led building together to shape AgentX Bharat.</p>

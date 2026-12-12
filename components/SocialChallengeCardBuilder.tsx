@@ -349,7 +349,7 @@ export default function SocialChallengeCardBuilder() {
           <div className="social-proof-board">
             <div className="social-card-heading"><span className="social-live-label"><i aria-hidden="true" />LIVE PREVIEW</span><span>01 — PARTICIPANT CARD</span></div>
             <div className="social-card-preview">
-              <Image ref={posterRef} src="/social-media-challenge-poster.png" alt="Official AgentX Bharat Buildathon participant poster preview" fill priority unoptimized sizes="(max-width: 767px) 100vw, 54vw" />
+              <Image ref={posterRef} src="/social-media-challenge-poster-no-date-venue.webp" alt="Official AgentX Bharat Buildathon participant poster preview" fill priority unoptimized sizes="(max-width: 767px) 100vw, 54vw" />
               {photo && <div className="social-card-photo" style={{
                 left: percent(frame.centerX - frame.width / 2), top: percent(frame.centerY - frame.height / 2),
                 width: percent(frame.width), height: percent(frame.height),

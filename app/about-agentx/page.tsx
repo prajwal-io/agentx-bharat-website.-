@@ -190,8 +190,6 @@ export default function AboutAgentXPage() {
               </Link>
             </div>
             <div className="about-hero-meta">
-              <span>{event.date}</span>
-              <span aria-hidden="true">·</span>
               <span>{event.city}</span>
               <span aria-hidden="true">·</span>
               <span>Initiative by Back to Base</span>
@@ -480,7 +478,7 @@ export default function AboutAgentXPage() {
                   </a>
                 )}
               </div>
-              <span className="registration-note">{event.date} <b>·</b> {event.city}</span>
+              <span className="registration-note">{event.city}</span>
             </div>
 
             <div className="about-cta-visual">

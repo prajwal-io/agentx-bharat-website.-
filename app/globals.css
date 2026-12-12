@@ -778,7 +778,7 @@
   color: var(--blue);
 }
 
-.home-page .schedule-card .event-detail-date {
+.home-page .schedule-card .event-detail-location {
   margin: 0 0 18px;
   font: 700 clamp(19px, 2.4vw, 25px)/1.3 var(--sans);
 }
