@@ -50,7 +50,7 @@
 }
 .social-challenge-page .social-text-editor input[type=range] { min-height:30px; cursor:pointer }
 .social-challenge-page .social-field input { font-size:16px }
-.social-challenge-page .social-handles { display:flex; flex-wrap:wrap }
+.social-challenge-page .social-handles { display:grid; grid-template-columns:minmax(0,1fr) }
 @media (min-width:901px) {
   .home-page .site-header { height:132px; min-height:132px }
   .home-page .site-header .brand-logo { width:124px; height:auto }

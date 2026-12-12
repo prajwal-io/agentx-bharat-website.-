@@ -19,7 +19,7 @@ export const event = {
       title: "AI Voice Agents for Small Businesses",
       description: "Build a voice agent that helps a local business respond, understand, and take the next useful step.",
       example: "A shop assistant that answers stock questions and reserves items for pickup.",
-      icon: "/icons/track-voice-agents.webp",
+      icon: "/icons/track-voice-agents-refined.webp",
       directions: [],
     },
     {
@@ -28,7 +28,7 @@ export const event = {
       title: "AI Video Mentor Space",
       description: "Design an AI video mentor that gives learners clear, personalized explanations and guidance.",
       example: "A learner asks about a concept and gets a short video walkthrough tailored to what they need.",
-      icon: "/icons/track-video-mentor.webp",
+      icon: "/icons/track-video-mentor-refined.webp",
       directions: [],
     },
     {
@@ -37,7 +37,7 @@ export const event = {
       title: "Open Innovation",
       description: "Start with a problem from either of the other tracks, or bring a problem statement of your own. Build an original AI solution and present a working prototype.",
       example: "A multilingual assistant that makes an everyday service easier to understand and use.",
-      icon: "/icons/track-open-innovation.webp",
+      icon: "/icons/track-open-innovation-refined.webp",
       directions: ["AI voice agents", "AI video mentors", "Your own problem statement"],
     },
   ],
