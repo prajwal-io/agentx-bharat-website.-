@@ -629,10 +629,6 @@
 .social-sharing-guide p,.social-sharing-guide li{color:#504d47;font-size:12px;line-height:1.75}
 .social-sharing-guide ol{display:grid;gap:6px;padding-left:20px;margin:0 0 18px}
 .social-sharing-guide li::marker{color:#8a641f;font-weight:700}
-.social-handles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 16px;padding:0;list-style:none}
-.social-handles li{display:grid;gap:4px;padding:10px;border:1px solid rgba(23,23,23,.13);background:rgba(255,255,255,.35)}
-.social-handles strong{font-size:10px;color:var(--ink)}
-.social-handles span{font:9px var(--mono);color:#716c61}
 .social-hashtags{display:inline-block;color:var(--blue);font-weight:700}
 .social-card-column{position:sticky;top:88px;min-width:0}
 .social-card-heading{padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:9px}
@@ -643,8 +639,8 @@
 .social-card-caption{margin:12px 0 0;color:var(--muted);font:10px var(--mono);letter-spacing:.04em}
 @media(hover:hover){.social-actions .button:hover{background:#102e5e}.social-share-button:hover{background:var(--blue);color:var(--paper)}}
 @media(max-width:900px){.social-challenge-main{padding-top:32px}.social-challenge-grid{grid-template-columns:1fr;gap:34px}.social-card-column{position:relative;top:auto;grid-row:1;max-width:680px;margin-inline:auto}.social-challenge-form{max-width:680px;margin-inline:auto}}
-@media(max-width:767px){.social-challenge-main{padding-top:22px}.social-challenge{padding-bottom:75px}.social-challenge-heading{margin-bottom:32px}.social-challenge-kicker,.social-card-heading{font-size:9px}.social-challenge-heading h1{font-size:clamp(49px,13vw,68px);margin:18px 0 12px}.social-challenge-intro{max-width:340px;margin:auto;font-size:15px}.social-challenge-grid{gap:30px}.social-card-column{width:100%}.social-challenge-copy{font-size:13px}.social-fields{gap:14px}.social-field input{min-height:47px}.social-handles{gap:6px}.social-handles li{padding:8px}.social-sharing-guide h2{font-size:19px}.social-actions{align-items:stretch}.social-actions .button,.social-share-button{min-height:46px}}
-@media(max-width:390px){.social-handles{grid-template-columns:1fr}.social-actions .button{flex:1}.social-share-button{justify-content:center}}
+@media(max-width:767px){.social-challenge-main{padding-top:22px}.social-challenge{padding-bottom:75px}.social-challenge-heading{margin-bottom:32px}.social-challenge-kicker,.social-card-heading{font-size:9px}.social-challenge-heading h1{font-size:clamp(49px,13vw,68px);margin:18px 0 12px}.social-challenge-intro{max-width:340px;margin:auto;font-size:15px}.social-challenge-grid{gap:30px}.social-card-column{width:100%}.social-challenge-copy{font-size:13px}.social-fields{gap:14px}.social-field input{min-height:47px}.social-sharing-guide h2{font-size:19px}.social-actions{align-items:stretch}.social-actions .button,.social-share-button{min-height:46px}}
+@media(max-width:390px){.social-actions .button{flex:1}.social-share-button{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.social-challenge-page :is(.social-field input,.social-actions .button,.social-share-button,.social-card-photo img){transition-duration:.01ms}}
 
 /* Social card studio refinements */
@@ -679,7 +675,6 @@
 .social-sharing-guide{margin-top:30px;padding-top:18px}
 .social-sharing-guide h2{font-size:20px}
 .social-sharing-guide p,.social-sharing-guide li{font-size:12px;line-height:1.8}
-.social-handles li{gap:5px;padding:11px 12px;border-color:rgba(23,23,23,.12);border-radius:3px;background:rgba(255,255,255,.24)}
 .social-card-column{top:94px}
 .social-card-heading{padding:11px 0;color:#625d52}
 .social-card-preview{container-type:inline-size;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px;box-shadow:0 2px 5px rgba(34,38,48,.06),0 18px 42px rgba(34,38,48,.14)}
@@ -1226,20 +1221,23 @@
 .social-sharing-guide ol li{counter-increment:share-step;display:grid;justify-items:center;gap:8px;padding:0 12px}
 .social-sharing-guide ol li::before{content:"0" counter(share-step);color:#8a641f;font:10px var(--mono);letter-spacing:.08em}
 .social-sharing-guide>p{margin:10px auto;max-width:70ch}
-.social-handles{display:grid;grid-template-columns:1fr;width:min(100%,420px);gap:0;margin:14px auto 16px;padding:0;list-style:none;text-align:left}
-.social-handles .social-handle-group{display:grid;grid-template-columns:minmax(88px,.42fr) minmax(0,1fr);align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.social-handles .social-handle-group:first-child{border-top:1px solid var(--line)}
-.social-handle-group h3{margin:0;color:var(--ink);font:700 11px/1.4 var(--sans)}
-.social-handle-stack{display:grid;gap:8px}
-.social-handles .social-handle-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:7px 14px;border:1px solid rgba(23,58,112,.22);border-radius:6px;background:rgba(255,255,255,.55);color:var(--blue);font:700 11px/1.2 var(--sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(23,23,23,.05);transition:transform .2s var(--ease-out),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s var(--ease-out)}
-.social-handles .social-handle-button{width:100%;justify-content:flex-start;text-decoration:none}
-.social-handles .social-handle-button svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease-out)}
-.social-handles .social-handle-button:hover{transform:translateY(-2px) scale(1.02);background:var(--blue);border-color:var(--blue);color:var(--paper);box-shadow:0 8px 18px rgba(23,58,112,.16)}
-.social-handles .social-handle-button:hover svg{transform:scale(1.06)}
-.social-handles .social-handle-button:active{transform:translateY(0) scale(.97);box-shadow:0 2px 6px rgba(23,58,112,.14)}
-.social-handles .social-handle-button:focus-visible{outline:3px solid rgba(23,58,112,.28);outline-offset:2px}
+.social-handles{display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,360px);gap:0;margin:18px auto 22px;padding:0;border-block:1px solid rgba(23,58,112,.15);list-style:none;text-align:left}
+.social-handles .social-handle-group{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 10px}
+.social-handles .social-handle-group+.social-handle-group{border-top:1px solid var(--line)}
+.social-handle-group-heading{display:flex;align-items:baseline;gap:9px;padding:0 2px 3px}
+.social-handle-group-heading>span{color:#a87928;font:10px var(--mono);letter-spacing:.08em}
+.social-handle-group h3{margin:0;color:var(--ink);font:700 13px/1.35 var(--sans);letter-spacing:-.015em}
+.social-handle-stack{display:grid;gap:5px}
+.social-handles .social-handle-button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:1px solid rgba(23,58,112,.16);border-radius:3px;background:rgba(255,255,255,.28);color:var(--blue);font:650 12px/1.25 var(--sans);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease-out),background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s var(--ease-out)}
+.social-handles .social-handle-button svg{width:15px;height:15px;flex:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s var(--ease-out)}
+.social-handles .social-handle-button .social-link-arrow{width:13px;height:13px;margin-left:auto;opacity:.58}
+.social-handles .social-handle-button:hover{transform:translateX(3px);background:var(--blue);border-color:var(--blue);color:var(--paper);box-shadow:0 5px 12px rgba(23,58,112,.13)}
+.social-handles .social-handle-button:hover svg{transform:scale(1.05)}
+.social-handles .social-handle-button:hover .social-link-arrow{transform:translate(1px,-1px)}
+.social-handles .social-handle-button:active{transform:translateX(1px) scale(.99);box-shadow:0 1px 4px rgba(23,58,112,.12)}
+.social-handles .social-handle-button:focus-visible{outline:3px solid rgba(23,58,112,.32);outline-offset:3px}
 .social-actions{align-items:center}
 @media(max-width:900px){.social-challenge-heading{max-width:740px}.social-challenge-grid{grid-template-columns:minmax(0,1fr);gap:28px}.social-card-column{grid-row:1;max-width:720px}.social-challenge-form{grid-row:2;max-width:620px}.social-challenge-copy{max-width:unset}}
-@media(max-width:767px){.social-challenge-heading{margin-bottom:28px}.social-challenge-kicker{margin-bottom:15px}.social-challenge-heading h1{font-size:clamp(46px,11.5vw,64px)}.social-challenge-intro{margin-top:12px;font-size:14px}.social-challenge-grid{gap:24px}.social-text-editor{margin-top:22px;padding-block:14px}.social-style-footer{justify-content:flex-start}.social-reset-style{margin-left:auto}.social-sharing-guide{margin-top:38px;padding-top:21px}.social-sharing-guide ol{grid-template-columns:1fr;gap:13px}.social-sharing-guide ol li{grid-template-columns:28px 1fr;justify-items:start;text-align:left;padding:0}.social-sharing-guide ol li::before{grid-row:1;align-self:start;padding-top:2px}.social-handles{gap:9px 16px}.social-handles li{flex-wrap:wrap;justify-content:center}.social-actions .button,.social-share-button{justify-content:center}}
-@media(max-width:390px){.social-style-pair{grid-template-columns:minmax(0,1fr) 76px}.social-weight-control,.social-align-control{gap:4px}.social-weight-control>span,.social-align-control>span{font-size:10px}.social-weight-control button,.social-align-control button{min-width:30px;padding-inline:6px}.social-handles{grid-template-columns:1fr}.social-handles .social-handle-group{grid-template-columns:76px minmax(0,1fr);gap:10px}.social-handles .social-handle-button{min-height:38px;padding:7px 9px;font-size:10px}.social-handles .social-handle-button svg{width:13px;height:13px}}
+@media(max-width:767px){.social-challenge-heading{margin-bottom:28px}.social-challenge-kicker{margin-bottom:15px}.social-challenge-heading h1{font-size:clamp(46px,11.5vw,64px)}.social-challenge-intro{margin-top:12px;font-size:14px}.social-challenge-grid{gap:24px}.social-text-editor{margin-top:22px;padding-block:14px}.social-style-footer{justify-content:flex-start}.social-reset-style{margin-left:auto}.social-sharing-guide{margin-top:38px;padding-top:21px}.social-sharing-guide ol{grid-template-columns:1fr;gap:13px}.social-sharing-guide ol li{grid-template-columns:28px 1fr;justify-items:start;text-align:left;padding:0}.social-sharing-guide ol li::before{grid-row:1;align-self:start;padding-top:2px}.social-actions .button,.social-share-button{justify-content:center}}
+@media(max-width:390px){.social-style-pair{grid-template-columns:minmax(0,1fr) 76px}.social-weight-control,.social-align-control{gap:4px}.social-weight-control>span,.social-align-control>span{font-size:10px}.social-weight-control button,.social-align-control button{min-width:30px;padding-inline:6px}.social-handles .social-handle-group{padding:14px 7px}.social-handles .social-handle-button{min-height:40px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.social-challenge-page .social-proof-board,.social-handles .social-handle-button,.social-handles .social-handle-button svg{transition:none}.social-handles .social-handle-button:hover,.social-handles .social-handle-button:active,.social-handles .social-handle-button:hover svg{transform:none}}

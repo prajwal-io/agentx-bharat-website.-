@@ -376,7 +376,7 @@ export default function SocialChallengeCardBuilder() {
         <p>When you post this on your social media, don&apos;t forget to tag us.</p>
         <ul className="social-handles">
           <li className="social-handle-group">
-            <h3>BacktoBase</h3>
+            <div className="social-handle-group-heading"><span aria-hidden="true">01</span><h3>BacktoBase</h3></div>
             <div className="social-handle-stack">
               <a className="social-handle-button" href="https://www.instagram.com/backtobase_xyz" target="_blank" rel="noopener noreferrer" aria-label="BacktoBase on Instagram">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -385,6 +385,7 @@ export default function SocialChallengeCardBuilder() {
                   <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
                 </svg>
                 Instagram
+                <svg className="social-link-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" /></svg>
               </a>
               <a className="social-handle-button" href="https://www.linkedin.com/company/backtobasee/" target="_blank" rel="noopener noreferrer" aria-label="BacktoBase on LinkedIn">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -392,11 +393,12 @@ export default function SocialChallengeCardBuilder() {
                   <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5" />
                 </svg>
                 LinkedIn
+                <svg className="social-link-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" /></svg>
               </a>
             </div>
           </li>
           <li className="social-handle-group">
-            <h3>Code Viveks</h3>
+            <div className="social-handle-group-heading"><span aria-hidden="true">02</span><h3>Code Viveks</h3></div>
             <div className="social-handle-stack">
               <a className="social-handle-button" href="https://www.instagram.com/code_viveks?dmpr=MTR0dWNtbHFzbWVoMg==" target="_blank" rel="noopener noreferrer" aria-label="Code Viveks on Instagram">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -405,6 +407,7 @@ export default function SocialChallengeCardBuilder() {
                   <circle cx="17.25" cy="6.75" r="1" fill="currentColor" stroke="none" />
                 </svg>
                 Instagram
+                <svg className="social-link-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" /></svg>
               </a>
               <a className="social-handle-button" href="https://www.linkedin.com/in/code-viveks-6b0111390/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BMpljhYupTty5629fFfBpkg%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Code Viveks on LinkedIn">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -412,6 +415,7 @@ export default function SocialChallengeCardBuilder() {
                   <path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5" />
                 </svg>
                 LinkedIn
+                <svg className="social-link-arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" /></svg>
               </a>
             </div>
           </li>
