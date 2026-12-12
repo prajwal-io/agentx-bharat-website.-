@@ -86,7 +86,7 @@ export default function Home({ variation }: HomeProps) {
             </div>
             <Image
               className="event-glimpse-art"
-              src="/about/homepage_opportunity_bharat_1796746447243.jpg"
+              src="/about/homepage_opportunity_bharat_1796746447243.png"
               alt="Indian builders collaborating on AI ideas for local shops, education, and agriculture."
               width={1280}
               height={720}
